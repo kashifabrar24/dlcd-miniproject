@@ -1,0 +1,3084 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>DLCD Lab — Digital Logic & Computer Design</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Fraunces:ital,wght@0,300;0,700;1,300&display=swap" rel="stylesheet"/>
+<style>
+/* ═══════════════════════════════════════════════
+   ANTIGRAVITY FRAMEWORK v1.0
+   A modular UI framework for DLCD Lab
+   Built by Mohammed | VIT Vellore
+═══════════════════════════════════════════════ */
+
+:root {
+  --bg: #0a0d14;
+  --bg2: #111520;
+  --bg3: #181d2a;
+  --surface: #1e2537;
+  --surface2: #252d42;
+  --border: rgba(255,255,255,0.08);
+  --border2: rgba(255,255,255,0.15);
+  --accent: #4f8ef7;
+  --accent2: #7c5af0;
+  --green: #3ecf8e;
+  --amber: #f59e0b;
+  --red: #f87171;
+  --cyan: #22d3ee;
+  --text: #e8ecf4;
+  --text2: #8b95b0;
+  --text3: #545e75;
+  --mono: 'JetBrains Mono', monospace;
+  --sans: 'Space Grotesk', sans-serif;
+  --serif: 'Fraunces', serif;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --radius-lg: 20px;
+  --shadow: 0 4px 24px rgba(0,0,0,0.4);
+  --glow: 0 0 40px rgba(79,142,247,0.15);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ── GRID NOISE BG ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 20% -20%, rgba(79,142,247,0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 100%, rgba(124,90,240,0.10) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── NAVBAR ── */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(10,13,20,0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 2rem;
+  display: flex; align-items: center; gap: 0;
+  height: 60px;
+}
+
+.nav-logo {
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-right: auto;
+  letter-spacing: -0.5px;
+  display: flex; align-items: center; gap: 8px;
+  cursor: pointer;
+}
+.nav-logo span { color: var(--text); font-weight: 300; font-style: italic; }
+
+.nav-links {
+  display: flex; gap: 2px;
+  list-style: none;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.nav-links::-webkit-scrollbar { display: none; }
+
+.nav-links button {
+  background: none; border: none;
+  color: var(--text2);
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+  letter-spacing: 0.3px;
+}
+.nav-links button:hover { color: var(--text); background: var(--surface); }
+.nav-links button.active { color: var(--accent); background: rgba(79,142,247,0.12); }
+
+/* ── PAGES ── */
+.page { display: none; position: relative; z-index: 1; }
+.page.active { display: block; }
+
+/* ── HERO ── */
+.hero {
+  min-height: calc(100vh - 60px);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+  padding: 4rem 2rem;
+}
+
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(79,142,247,0.12);
+  border: 1px solid rgba(79,142,247,0.3);
+  color: var(--accent);
+  font-size: 0.75rem; font-weight: 600;
+  padding: 5px 14px; border-radius: 100px;
+  letter-spacing: 1px; text-transform: uppercase;
+  margin-bottom: 2rem;
+}
+
+.hero-title {
+  font-family: var(--serif);
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+  background: linear-gradient(135deg, #e8ecf4 0%, #8b95b0 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-title em {
+  font-style: italic;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-sub {
+  font-size: 1.1rem; color: var(--text2);
+  max-width: 540px; margin: 0 auto 3rem;
+  line-height: 1.7;
+}
+
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+  max-width: 1100px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.tool-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  cursor: pointer;
+  transition: all 0.25s;
+  text-align: left;
+  position: relative;
+  overflow: hidden;
+}
+.tool-card::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, transparent 0%, rgba(255,255,255,0.02) 100%);
+  pointer-events: none;
+}
+.tool-card:hover {
+  border-color: var(--border2);
+  background: var(--surface2);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+.tool-card:hover .tc-icon { transform: scale(1.1); }
+
+.tc-icon {
+  font-size: 1.6rem; margin-bottom: 0.75rem;
+  display: block; transition: transform 0.2s;
+}
+.tc-num {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  color: var(--text3);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.tc-title {
+  font-size: 0.9rem; font-weight: 600;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+.tc-desc {
+  font-size: 0.75rem; color: var(--text2);
+  line-height: 1.4;
+}
+.tc-tag {
+  display: inline-block;
+  font-size: 0.65rem; font-weight: 600;
+  padding: 2px 8px; border-radius: 100px;
+  margin-top: 8px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.tag-blue { background: rgba(79,142,247,0.15); color: var(--accent); }
+.tag-purple { background: rgba(124,90,240,0.15); color: var(--accent2); }
+.tag-green { background: rgba(62,207,142,0.15); color: var(--green); }
+.tag-amber { background: rgba(245,158,11,0.15); color: var(--amber); }
+.tag-cyan { background: rgba(34,211,238,0.15); color: var(--cyan); }
+
+/* ── PAGE LAYOUT ── */
+.page-wrap {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 3rem 2rem;
+}
+
+.page-header {
+  margin-bottom: 2.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+.page-header .back-btn {
+  background: none; border: none;
+  color: var(--text2); font-family: var(--sans);
+  font-size: 0.8rem; cursor: pointer;
+  display: flex; align-items: center; gap: 6px;
+  margin-bottom: 1rem; padding: 0;
+  transition: color 0.2s;
+}
+.page-header .back-btn:hover { color: var(--text); }
+.page-header h1 {
+  font-family: var(--serif);
+  font-size: 2rem; font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: var(--text);
+}
+.page-header p { color: var(--text2); font-size: 0.95rem; }
+
+/* ── CARDS ── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+}
+.card-title {
+  font-size: 0.75rem; font-weight: 600;
+  color: var(--text3); letter-spacing: 1px;
+  text-transform: uppercase; margin-bottom: 1rem;
+  display: flex; align-items: center; gap: 8px;
+}
+.card-title::after {
+  content: ''; flex: 1; height: 1px;
+  background: var(--border);
+}
+
+/* ── FORM ELEMENTS ── */
+label { display: block; font-size: 0.8rem; color: var(--text2); margin-bottom: 6px; font-weight: 500; }
+
+input[type=text], input[type=number], select, textarea {
+  width: 100%;
+  background: var(--bg2);
+  border: 1px solid var(--border2);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 0.9rem;
+  padding: 10px 14px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+input[type=text]:focus, input[type=number]:focus, select:focus, textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(79,142,247,0.15);
+}
+
+select { cursor: pointer; }
+select option { background: var(--bg2); }
+
+/* ── BUTTONS ── */
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: var(--sans); font-size: 0.875rem; font-weight: 600;
+  padding: 10px 20px; border-radius: var(--radius-sm);
+  cursor: pointer; transition: all 0.2s; border: none;
+  letter-spacing: 0.2px;
+}
+.btn-primary {
+  background: var(--accent);
+  color: #0a0d14;
+}
+.btn-primary:hover { background: #6fa5ff; transform: translateY(-1px); box-shadow: 0 4px 16px rgba(79,142,247,0.4); }
+.btn-secondary {
+  background: var(--surface2);
+  border: 1px solid var(--border2);
+  color: var(--text);
+}
+.btn-secondary:hover { background: var(--surface); border-color: var(--accent); color: var(--accent); }
+.btn-sm { padding: 6px 14px; font-size: 0.8rem; }
+.btn-group { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* ── RESULT DISPLAY ── */
+.result-box {
+  background: var(--bg2);
+  border: 1px solid rgba(79,142,247,0.3);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.5rem;
+  font-family: var(--mono);
+  position: relative;
+  overflow: hidden;
+}
+.result-box::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+}
+.result-label { font-size: 0.7rem; color: var(--text3); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 6px; }
+.result-value { font-size: 1.5rem; font-weight: 500; color: var(--accent); word-break: break-all; }
+.result-value.big { font-size: 2rem; }
+
+/* ── STEP-BY-STEP ── */
+.steps {
+  counter-reset: step;
+  list-style: none;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.step {
+  display: flex; gap: 12px; align-items: flex-start;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  animation: stepIn 0.3s ease forwards;
+}
+@keyframes stepIn {
+  from { opacity: 0; transform: translateX(-8px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+.step-num {
+  font-family: var(--mono); font-size: 0.7rem; font-weight: 500;
+  color: var(--accent); background: rgba(79,142,247,0.12);
+  border-radius: 4px; padding: 2px 6px;
+  min-width: 28px; text-align: center; margin-top: 2px;
+  flex-shrink: 0;
+}
+.step-text { font-size: 0.85rem; color: var(--text2); line-height: 1.6; }
+.step-text code { font-family: var(--mono); color: var(--cyan); background: rgba(34,211,238,0.1); padding: 1px 5px; border-radius: 4px; font-size: 0.8rem; }
+.step-text strong { color: var(--text); }
+
+/* ── TRUTH TABLE ── */
+.truth-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+}
+.truth-table th {
+  background: var(--surface2);
+  color: var(--accent);
+  padding: 8px 16px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 0.75rem;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid var(--border2);
+}
+.truth-table td {
+  padding: 7px 16px; text-align: center;
+  border-bottom: 1px solid var(--border);
+  color: var(--text2);
+  transition: background 0.15s;
+}
+.truth-table tr:hover td { background: var(--surface2); color: var(--text); }
+.truth-table td.hi { color: var(--green); font-weight: 600; }
+.truth-table td.lo { color: var(--red); }
+.truth-table tr.highlight td { background: rgba(79,142,247,0.12); color: var(--text); }
+
+/* ── GATE TOGGLE ── */
+.toggle-input {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 16px;
+  background: var(--bg3); border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer; transition: all 0.2s;
+}
+.toggle-input:hover { border-color: var(--border2); }
+.toggle-label { font-family: var(--mono); font-size: 0.9rem; color: var(--text2); flex: 1; }
+.toggle-value {
+  font-family: var(--mono); font-size: 1.1rem; font-weight: 600;
+  width: 32px; height: 32px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: var(--radius-sm);
+  transition: all 0.2s;
+}
+.toggle-value.on { background: rgba(62,207,142,0.15); color: var(--green); }
+.toggle-value.off { background: rgba(248,113,113,0.15); color: var(--red); }
+
+/* ── INFO BOX ── */
+.info-box {
+  background: rgba(79,142,247,0.06);
+  border: 1px solid rgba(79,142,247,0.2);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-sm);
+  padding: 1rem 1.25rem;
+  font-size: 0.85rem; color: var(--text2);
+  line-height: 1.7;
+}
+.info-box h4 { color: var(--accent); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 6px; }
+.info-box code { font-family: var(--mono); color: var(--cyan); }
+
+.warn-box {
+  background: rgba(245,158,11,0.06);
+  border: 1px solid rgba(245,158,11,0.2);
+  border-left: 3px solid var(--amber);
+  border-radius: var(--radius-sm);
+  padding: 1rem 1.25rem;
+  font-size: 0.85rem; color: var(--text2);
+  line-height: 1.7;
+}
+.warn-box h4 { color: var(--amber); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 6px; }
+
+/* ── GRID LAYOUTS ── */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; }
+@media(max-width: 640px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+/* ── KMAP ── */
+.kmap-table {
+  border-collapse: collapse;
+  font-family: var(--mono);
+  font-size: 0.95rem;
+  margin: 0 auto;
+}
+.kmap-table td, .kmap-table th {
+  border: 1px solid var(--border2);
+  width: 64px; height: 56px;
+  text-align: center; vertical-align: middle;
+  transition: all 0.2s;
+}
+.kmap-table th {
+  background: var(--surface2);
+  color: var(--text2);
+  font-size: 0.75rem;
+}
+.kmap-cell {
+  cursor: pointer;
+  background: var(--bg3);
+  color: var(--text2);
+  font-weight: 500;
+}
+.kmap-cell.val-1 { background: rgba(62,207,142,0.15); color: var(--green); font-weight: 700; }
+.kmap-cell.grouped { outline: 2px solid var(--accent); outline-offset: -3px; border-radius: 4px; }
+
+/* ── FLIP-FLOP STATE ── */
+.ff-state {
+  display: flex; align-items: center; justify-content: center;
+  gap: 2rem;
+  padding: 1.5rem;
+}
+.ff-state-box {
+  text-align: center;
+}
+.ff-state-value {
+  font-family: var(--mono); font-size: 3rem; font-weight: 700;
+  line-height: 1;
+  transition: all 0.3s;
+}
+.ff-state-value.one { color: var(--green); }
+.ff-state-value.zero { color: var(--red); }
+.ff-state-label { font-size: 0.75rem; color: var(--text3); margin-top: 4px; text-transform: uppercase; letter-spacing: 1px; }
+
+/* ── COUNTER ── */
+.counter-display {
+  font-family: var(--mono); font-size: 4rem; font-weight: 700;
+  text-align: center; padding: 2rem;
+  color: var(--accent);
+  letter-spacing: 4px;
+}
+.counter-bits {
+  display: flex; justify-content: center; gap: 8px;
+  margin-bottom: 1rem;
+}
+.counter-bit {
+  width: 48px; height: 48px;
+  border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--mono); font-size: 1.4rem; font-weight: 700;
+  transition: all 0.3s;
+}
+.counter-bit.one { background: rgba(62,207,142,0.2); color: var(--green); border: 1px solid rgba(62,207,142,0.4); }
+.counter-bit.zero { background: var(--bg3); color: var(--text3); border: 1px solid var(--border); }
+
+/* ── MUX ── */
+.mux-visual {
+  display: flex; align-items: center; justify-content: center;
+  gap: 2rem; padding: 1rem; flex-wrap: wrap;
+}
+.mux-inputs { display: flex; flex-direction: column; gap: 6px; }
+.mux-box {
+  background: var(--surface2);
+  border: 1px solid var(--border2);
+  border-radius: var(--radius);
+  padding: 1.5rem 2rem;
+  text-align: center;
+  min-width: 120px;
+}
+.mux-box h3 { font-family: var(--mono); font-size: 0.8rem; color: var(--text3); margin-bottom: 8px; }
+.mux-box .val { font-family: var(--mono); font-size: 2rem; font-weight: 700; color: var(--accent); }
+
+/* ── ADDER ── */
+.bit-grid {
+  display: flex; gap: 4px; flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.bit-cell {
+  width: 36px; height: 36px;
+  border-radius: 6px;
+  border: 1px solid var(--border2);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--mono); font-size: 1rem; font-weight: 600;
+  cursor: pointer; transition: all 0.2s;
+  user-select: none;
+}
+.bit-cell.one { background: rgba(79,142,247,0.2); color: var(--accent); border-color: rgba(79,142,247,0.4); }
+.bit-cell.zero { background: var(--bg3); color: var(--text3); }
+.bit-cell:hover { border-color: var(--accent); }
+
+/* ── STUDY CENTER ── */
+.topic-tabs {
+  display: flex; gap: 6px; flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+.topic-tab {
+  background: var(--surface); border: 1px solid var(--border);
+  color: var(--text2); font-family: var(--sans); font-size: 0.8rem; font-weight: 500;
+  padding: 6px 14px; border-radius: 100px; cursor: pointer; transition: all 0.2s;
+}
+.topic-tab:hover { border-color: var(--border2); color: var(--text); }
+.topic-tab.active { background: var(--accent); border-color: var(--accent); color: #0a0d14; }
+
+.topic-content { display: none; }
+.topic-content.active { display: block; }
+
+.formula-chip {
+  display: inline-block;
+  background: rgba(34,211,238,0.1); border: 1px solid rgba(34,211,238,0.2);
+  color: var(--cyan); font-family: var(--mono); font-size: 0.8rem;
+  padding: 4px 10px; border-radius: 6px; margin: 3px;
+}
+
+/* ── BADGE ── */
+.badge {
+  display: inline-block; font-size: 0.7rem; font-weight: 600;
+  padding: 2px 8px; border-radius: 100px;
+  letter-spacing: 0.5px; text-transform: uppercase;
+}
+.badge-blue { background: rgba(79,142,247,0.15); color: var(--accent); }
+.badge-green { background: rgba(62,207,142,0.15); color: var(--green); }
+.badge-red { background: rgba(248,113,113,0.15); color: var(--red); }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeIn { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+.page.active .page-wrap { animation: fadeIn 0.3s ease; }
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+
+/* ── RESPONSIVE ── */
+@media(max-width:768px) {
+  nav { padding: 0 1rem; }
+  .page-wrap { padding: 2rem 1rem; }
+  .hero { padding: 2rem 1rem; }
+  .tools-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+}
+/* ═══════════ UX/UI ENHANCEMENTS (ADDED) ═══════════ */
+
+/* 1. Subtle Animated Background Particles */
+.particles-container {
+  position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+  pointer-events: none; z-index: 0; overflow: hidden;
+}
+.particle {
+  position: absolute; bottom: -50px;
+  width: 4px; height: 4px; border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+  opacity: 0;
+  animation: floatUp linear infinite;
+}
+@keyframes floatUp {
+  0% { transform: translateY(0) scale(1); opacity: 0; }
+  20% { opacity: 0.3; }
+  80% { opacity: 0.3; }
+  100% { transform: translateY(-100vh) scale(0.5); opacity: 0; }
+}
+
+/* 2. Cursor Glow Effect */
+#cursor-glow {
+  position: fixed; top: 0; left: 0;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(79,142,247,0.1) 0%, transparent 60%);
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  z-index: 9999;
+  mix-blend-mode: screen;
+  transition: opacity 0.3s;
+}
+
+/* 3. Smooth Page Transitions */
+@keyframes fadeInPremium {
+  0% { opacity: 0; transform: translateY(20px) scale(0.98); filter: blur(5px); }
+  100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+.page.active .page-wrap { animation: fadeInPremium 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards !important; }
+
+/* 4. Button Click Ripple Effect */
+.btn, .nav-links button, .tool-card, .topic-tab { position: relative; overflow: hidden; }
+.ripple {
+  position: absolute; border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(0);
+  animation: rippleAnim 0.6s linear;
+  pointer-events: none;
+}
+@keyframes rippleAnim {
+  to { transform: scale(4); opacity: 0; }
+}
+
+/* 5. Input Focus Glow Animation */
+@keyframes focusPremiumGlow {
+  0%   { box-shadow: 0 0 0 0 rgba(79,142,247,0.4); }
+  50%  { box-shadow: 0 0 16px 2px rgba(79,142,247,0.25); }
+  100% { box-shadow: 0 0 0 0 rgba(79,142,247,0.4); }
+}
+input[type=text]:focus, input[type=number]:focus, select:focus, textarea:focus {
+  border-color: var(--accent) !important;
+  animation: focusPremiumGlow 1.5s ease-in-out infinite !important;
+}
+
+/* 6. Parallax Hero Transition */
+.hero-badge, .hero-title, .hero-sub, .tools-grid {
+  transition: transform 0.1s cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: transform;
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════ NAVIGATION ═══════════ -->
+<nav>
+  <div class="nav-logo" onclick="showPage('home')">
+    ⬡ DLCD <span>Lab</span>
+  </div>
+  <ul class="nav-links">
+    <li><button onclick="showPage('numconv')" id="nav-numconv">Number Sys</button></li>
+    <li><button onclick="showPage('complement')" id="nav-complement">Complement</button></li>
+    <li><button onclick="showPage('gates')" id="nav-gates">Logic Gates</button></li>
+    <li><button onclick="showPage('boolean')" id="nav-boolean">Boolean</button></li>
+    <li><button onclick="showPage('kmap')" id="nav-kmap">K-Map</button></li>
+    <li><button onclick="showPage('adder')" id="nav-adder">Adder</button></li>
+    <li><button onclick="showPage('mux')" id="nav-mux">MUX/DEMUX</button></li>
+    <li><button onclick="showPage('flipflop')" id="nav-flipflop">Flip-Flop</button></li>
+    <li><button onclick="showPage('counter')" id="nav-counter">Counter</button></li>
+    <li><button onclick="showPage('study')" id="nav-study">Study</button></li>
+  </ul>
+</nav>
+
+<!-- ═══════════ HOME PAGE ═══════════ -->
+<div id="page-home" class="page active">
+  <div class="hero">
+    <div class="hero-badge">🎓 Antigravity Framework · VIT Vellore</div>
+    <h1 class="hero-title">Master <em>Digital Logic</em><br/>& Computer Design</h1>
+    <p class="hero-sub">An interactive learning lab covering number systems, gates, Boolean algebra, K-maps, adders, flip-flops, counters, and more — built for DLCD students.</p>
+    <div class="tools-grid">
+      <div class="tool-card" onclick="showPage('numconv')">
+        <span class="tc-icon">🔢</span>
+        <div class="tc-num">01 · Tool</div>
+        <div class="tc-title">Number System Converter</div>
+        <div class="tc-desc">Binary ↔ Decimal ↔ Octal ↔ Hex with step-by-step base conversions</div>
+        <span class="tc-tag tag-blue">Arithmetic</span>
+      </div>
+      <div class="tool-card" onclick="showPage('complement')">
+        <span class="tc-icon">🔄</span>
+        <div class="tc-num">02 · Tool</div>
+        <div class="tc-title">Binary Complement</div>
+        <div class="tc-desc">1's and 2's complement with full carry logic explained</div>
+        <span class="tc-tag tag-purple">Arithmetic</span>
+      </div>
+      <div class="tool-card" onclick="showPage('gates')">
+        <span class="tc-icon">⚡</span>
+        <div class="tc-num">03 · Tool</div>
+        <div class="tc-title">Logic Gate Simulator</div>
+        <div class="tc-desc">Toggle inputs, visualize outputs, view truth tables for all 7 gates</div>
+        <span class="tc-tag tag-amber">Combinational</span>
+      </div>
+      <div class="tool-card" onclick="showPage('boolean')">
+        <span class="tc-icon">∧</span>
+        <div class="tc-num">04 · Tool</div>
+        <div class="tc-title">Boolean Simplifier</div>
+        <div class="tc-desc">Apply Boolean algebra laws step-by-step to simplify expressions</div>
+        <span class="tc-tag tag-green">Algebra</span>
+      </div>
+      <div class="tool-card" onclick="showPage('kmap')">
+        <span class="tc-icon">◼</span>
+        <div class="tc-num">05 · Tool</div>
+        <div class="tc-title">K-Map Solver</div>
+        <div class="tc-desc">Visual 2–4 variable Karnaugh maps with grouping explanations</div>
+        <span class="tc-tag tag-cyan">Minimization</span>
+      </div>
+      <div class="tool-card" onclick="showPage('adder')">
+        <span class="tc-icon">➕</span>
+        <div class="tc-num">06 · Tool</div>
+        <div class="tc-title">Adder / Subtractor</div>
+        <div class="tc-desc">Half adder, full adder, and binary subtraction with carry logic</div>
+        <span class="tc-tag tag-blue">Arithmetic</span>
+      </div>
+      <div class="tool-card" onclick="showPage('mux')">
+        <span class="tc-icon">🔀</span>
+        <div class="tc-num">07 · Tool</div>
+        <div class="tc-title">MUX / DEMUX</div>
+        <div class="tc-desc">Interactive multiplexer and demultiplexer data routing simulator</div>
+        <span class="tc-tag tag-purple">Combinational</span>
+      </div>
+      <div class="tool-card" onclick="showPage('flipflop')">
+        <span class="tc-icon">🔁</span>
+        <div class="tc-num">08 · Tool</div>
+        <div class="tc-title">Flip-Flop Simulator</div>
+        <div class="tc-desc">SR, JK, D, and T flip-flops with next-state tables and memory explained</div>
+        <span class="tc-tag tag-amber">Sequential</span>
+      </div>
+      <div class="tool-card" onclick="showPage('counter')">
+        <span class="tc-icon">📊</span>
+        <div class="tc-num">09 · Tool</div>
+        <div class="tc-title">Counter Simulator</div>
+        <div class="tc-desc">Up / down binary counter with bit-level flip-flop visualization</div>
+        <span class="tc-tag tag-green">Sequential</span>
+      </div>
+      <div class="tool-card" onclick="showPage('study')">
+        <span class="tc-icon">📖</span>
+        <div class="tc-num">10 · Notes</div>
+        <div class="tc-title">Study Center</div>
+        <div class="tc-desc">Topic notes, formulas, laws, and quick-reference sheets for DLCD</div>
+        <span class="tc-tag tag-cyan">Reference</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ 1. NUMBER SYSTEM CONVERTER ═══════════ -->
+<div id="page-numconv" class="page">
+<div class="page-wrap">
+  <div class="page-header">
+    <button class="back-btn" onclick="showPage('home')">← Back to tools</button>
+    <h1>🔢 Number System Converter</h1>
+    <p>Convert between Binary (base-2), Decimal (base-10), Octal (base-8), and Hexadecimal (base-16) with full step-by-step logic.</p>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">Input</div>
+      <label>Enter number</label>
+      <input type="text" id="ns-input" placeholder="Enter a number..." oninput="nsConvert()"/>
+      <label style="margin-top:12px">From base</label>
+      <select id="ns-from" onchange="nsConvert()">
+        <option value="2">Binary (Base 2)</option>
+        <option value="10" selected>Decimal (Base 10)</option>
+        <option value="8">Octal (Base 8)</option>
+        <option value="16">Hexadecimal (Base 16)</option>
+      </select>
+    </div>
+    <div class="card">
+      <div class="card-title">Results</div>
+      <div id="ns-results">
+        <p style="color:var(--text3);font-size:0.85rem">Enter a number to see conversions.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Step-by-Step Working</div>
+    <div id="ns-steps"><p style="color:var(--text3);font-size:0.85rem">Steps will appear here after conversion.</p></div>
+  </div>
+
+  <div class="info-box">
+    <h4>📖 DLCD Concept — Number Systems</h4>
+    Digital computers work in <strong>Binary (Base-2)</strong> because electronic circuits have two states: ON (1) and OFF (0).<br/>
+    <strong>Decimal</strong> is our everyday base-10 system. <strong>Octal</strong> (base-8) groups binary into 3-bit clusters. <strong>Hexadecimal</strong> (base-16, using A-F for 10-15) groups binary into 4-bit nibbles — used in memory addresses, colors, and assembly code.<br/>
+    To convert <em>from any base to decimal</em>: multiply each digit by its positional value (base^position) and sum.<br/>
+    To convert <em>decimal to any base</em>: repeatedly divide by the target base, collecting remainders in reverse order.
+  </div>
+</div>
+</div>
+
+<!-- ═══════════ 2. COMPLEMENT CALCULATOR ═══════════ -->
+<div id="page-complement" class="page">
+<div class="page-wrap">
+  <div class="page-header">
+    <button class="back-btn" onclick="showPage('home')">← Back</button>
+    <h1>🔄 Binary Complement Calculator</h1>
+    <p>Calculate 1's and 2's complement. Understand why complement is the foundation of signed arithmetic in digital systems.</p>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">Input</div>
+      <label>Binary number (8-bit max)</label>
+      <input type="text" id="comp-input" placeholder="e.g. 00110101" oninput="calcComplement()" maxlength="8"/>
+      <div style="margin-top:12px">
+        <label>Bit width</label>
+        <select id="comp-bits" onchange="calcComplement()">
+          <option value="4">4-bit</option>
+          <option value="8" selected>8-bit</option>
+        </select>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Results</div>
+      <div id="comp-results"><p style="color:var(--text3);font-size:0.85rem">Enter a binary number.</p></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Step-by-Step Working</div>
+    <div id="comp-steps"><p style="color:var(--text3);font-size:0.85rem">Steps appear after input.</p></div>
+  </div>
+
+  <div class="info-box">
+    <h4>📖 DLCD Concept — Why Complement?</h4>
+    In digital systems, <strong>subtraction is performed using addition</strong>. Instead of building a subtractor circuit, we use the 2's complement of the subtrahend and add.<br/>
+    <strong>1's complement</strong>: Flip all bits (0→1, 1→0). This gives a "mirror" of the number.<br/>
+    <strong>2's complement</strong>: 1's complement + 1. This is the actual negative representation used in modern CPUs.<br/>
+    For example: <code>7 − 3 = 7 + (2's complement of 3)</code>. This is why ALUs in CPUs only need adder circuits — they can handle subtraction with complement logic.
+  </div>
+</div>
+</div>
+
+<!-- ═══════════ 3. LOGIC GATE SIMULATOR ═══════════ -->
+<div id="page-gates" class="page">
+<div class="page-wrap">
+  <div class="page-header">
+    <button class="back-btn" onclick="showPage('home')">← Back</button>
+    <h1>⚡ Logic Gate Simulator</h1>
+    <p>Toggle inputs A and B, select a gate, and see the output with truth table highlighting. Each gate implements a fundamental Boolean operation.</p>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">Gate Selection</div>
+      <div class="btn-group" style="margin-bottom:1rem">
+        <button class="btn btn-sm btn-primary" onclick="selectGate('AND')">AND</button>
+        <button class="btn btn-sm btn-secondary" onclick="selectGate('OR')">OR</button>
+        <button class="btn btn-sm btn-secondary" onclick="selectGate('NOT')">NOT</button>
+        <button class="btn btn-sm btn-secondary" onclick="selectGate('NAND')">NAND</button>
+        <button class="btn btn-sm btn-secondary" onclick="selectGate('NOR')">NOR</button>
+        <button class="btn btn-sm btn-secondary" onclick="selectGate('XOR')">XOR</button>
+        <button class="btn btn-sm btn-secondary" onclick="selectGate('XNOR')">XNOR</button>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:1rem">
+        <div class="toggle-input" onclick="toggleGateInput('A')">
+          <span class="toggle-label">Input A</span>
+          <div class="toggle-value off" id="gate-A-val">0</div>
+        </div>
+        <div class="toggle-input" id="gate-B-row" onclick="toggleGateInput('B')">
+          <span class="toggle-label">Input B</span>
+          <div class="toggle-value off" id="gate-B-val">0</div>
+        </div>
+      </div>
+
+      <div class="result-box">
+        <div class="result-label">Output Y</div>
+        <div class="result-value big" id="gate-output">0</div>
+        <div id="gate-expression" style="color:var(--text2);font-size:0.85rem;margin-top:6px">Y = A AND B</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Truth Table</div>
+      <div id="gate-truth-table"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Gate Logic Explanation</div>
+    <div id="gate-explanation"></div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════ 4. BOOLEAN SIMPLIFIER ═══════════ -->
+<div id="page-boolean" class="page">
+<div class="page-wrap">
+  <div class="page-header">
+    <button class="back-btn" onclick="showPage('home')">← Back</button>
+    <h1>∧ Boolean Expression Simplifier</h1>
+    <p>Enter common Boolean expressions and see them simplified using standard Boolean algebra laws with each step explained.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Choose an Expression</div>
+    <label>Select expression or type your own</label>
+    <select id="bool-select" onchange="boolSelectExpr()" style="margin-bottom:12px">
+      <option value="">-- Choose a common expression --</option>
+      <option value="AB+AB'">A·B + A·B'</option>
+      <option value="A+AB">A + A·B</option>
+      <option value="A(A+B)">A·(A + B)</option>
+      <option value="A+A'B">A + A'·B</option>
+      <option value="AB+A'C+BC">A·B + A'·C + B·C  (Consensus)</option>
+      <option value="(A+B)(A+C)">( A+B )·( A+C )</option>
+      <option value="A''">A''  (Double Complement)</option>
+      <option value="A+1">A + 1  (Annulment)</option>
+      <option value="A.0">A · 0  (Annulment)</option>
+    </select>
+    <label>Expression (text form)</label>
+    <input type="text" id="bool-input" placeholder="e.g. AB+AB'" />
+    <div style="margin-top:12px">
+      <button class="btn btn-primary" onclick="boolSimplify()">Simplify →</button>
+    </div>
+  </div>
+
+  <div class="card" id="bool-output-card" style="display:none">
+    <div class="card-title">Simplification Steps</div>
+    <div id="bool-steps"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Boolean Algebra Laws Reference</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px">
+      <div class="info-box"><h4>Identity</h4>A + 0 = A &nbsp;|&nbsp; A · 1 = A</div>
+      <div class="info-box"><h4>Null/Annulment</h4>A + 1 = 1 &nbsp;|&nbsp; A · 0 = 0</div>
+      <div class="info-box"><h4>Idempotent</h4>A + A = A &nbsp;|&nbsp; A · A = A</div>
+      <div class="info-box"><h4>Complement</h4>A + A' = 1 &nbsp;|&nbsp; A · A' = 0</div>
+      <div class="info-box"><h4>Double Complement</h4>(A')' = A</div>
+      <div class="info-box"><h4>Commutative</h4>A + B = B + A &nbsp;|&nbsp; A·B = B·A</div>
+      <div class="info-box"><h4>Associative</h4>A+(B+C) = (A+B)+C</div>
+      <div class="info-box"><h4>Distributive</h4>A(B+C) = AB + AC</div>
+      <div class="info-box"><h4>Absorption</h4>A + AB = A &nbsp;|&nbsp; A(A+B) = A</div>
+      <div class="info-box"><h4>De Morgan's</h4>(AB)' = A'+B' &nbsp;|&nbsp; (A+B)' = A'B'</div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════ 5. K-MAP SOLVER ═══════════ -->
+<div id="page-kmap" class="page">
+<div class="page-wrap">
+  <div class="page-header">
+    <button class="back-btn" onclick="showPage('home')">← Back</button>
+    <h1>◼ Karnaugh Map (K-Map) Solver</h1>
+    <p>Click cells to mark minterms (1s), then solve to get the minimized Boolean expression with grouping explanation.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Variables</div>
+    <div class="btn-group">
+      <button class="btn btn-sm btn-primary" onclick="setKmapVars(2)">2 Variables (A,B)</button>
+      <button class="btn btn-sm btn-secondary" onclick="setKmapVars(3)">3 Variables (A,B,C)</button>
+      <button class="btn btn-sm btn-secondary" onclick="setKmapVars(4)">4 Variables (A,B,C,D)</button>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">K-Map Grid — Click to Toggle Cells</div>
+      <div id="kmap-grid" style="overflow-x:auto"></div>
+      <div style="margin-top:12px" class="btn-group">
+        <button class="btn btn-primary" onclick="kmapSolve()">Solve & Simplify →</button>
+        <button class="btn btn-secondary" onclick="kmapClear()">Clear</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Result</div>
+      <div id="kmap-result"><p style="color:var(--text3);font-size:0.85rem">Click cells and press Solve.</p></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">K-Map Concept Explanation</div>
+    <div id="kmap-explanation"></div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════ 6. ADDER / SUBTRACTOR ═══════════ -->
+<div id="page-adder" class="page">
+<div class="page-wrap">
+  <div class="page-header">
+    <button class="back-btn" onclick="showPage('home')">← Back</button>
+    <h1>➕ Adder / Subtractor Calculator</h1>
+    <p>Perform binary addition and subtraction using half adder and full adder logic. See carry propagation step-by-step.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Select Mode</div>
+    <div class="btn-group">
+      <button class="btn btn-sm btn-primary" onclick="setAdderMode('half')">Half Adder</button>
+      <button class="btn btn-sm btn-secondary" onclick="setAdderMode('full')">Full Adder</button>
+      <button class="btn btn-sm btn-secondary" onclick="setAdderMode('ripple')">4-bit Ripple Adder</button>
+      <button class="btn btn-sm btn-secondary" onclick="setAdderMode('sub')">Binary Subtractor (2's Complement)</button>
+    </div>
+  </div>
+
+  <div id="adder-half" class="adder-section">
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Inputs</div>
+        <label>Bit A</label>
+        <select id="ha-a"><option>0</option><option>1</option></select>
+        <label style="margin-top:10px">Bit B</label>
+        <select id="ha-b"><option>0</option><option>1</option></select>
+        <button class="btn btn-primary" style="margin-top:12px" onclick="calcHalfAdder()">Calculate</button>
+      </div>
+      <div class="card">
+        <div class="card-title">Output</div>
+        <div id="ha-result"><p style="color:var(--text3)">Press Calculate.</p></div>
+      </div>
+    </div>
+    <div class="info-box">
+      <h4>Half Adder Logic</h4>
+      A half adder adds two 1-bit numbers. It has two inputs (A, B) and two outputs:<br/>
+      <strong>Sum (S)</strong> = A XOR B — gives the sum bit.<br/>
+      <strong>Carry (C)</strong> = A AND B — carry is 1 only when both inputs are 1.<br/>
+      Limitation: it cannot accept a carry-in from a previous stage, so it can only be used for the LSB.
+    </div>
+  </div>
+
+  <div id="adder-full" class="adder-section" style="display:none">
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Inputs</div>
+        <label>Bit A</label><select id="fa-a"><option>0</option><option>1</option></select>
+        <label style="margin-top:10px">Bit B</label><select id="fa-b"><option>0</option><option>1</option></select>
+        <label style="margin-top:10px">Carry In (Cin)</label><select id="fa-c"><option>0</option><option>1</option></select>
+        <button class="btn btn-primary" style="margin-top:12px" onclick="calcFullAdder()">Calculate</button>
+      </div>
+      <div class="card">
+        <div class="card-title">Output</div>
+        <div id="fa-result"><p style="color:var(--text3)">Press Calculate.</p></div>
+      </div>
+    </div>
+    <div class="info-box">
+      <h4>Full Adder Logic</h4>
+      A full adder adds three 1-bit numbers: A, B, and Carry-in (Cin). This allows chaining multiple full adders.<br/>
+      <strong>Sum</strong> = A XOR B XOR Cin<br/>
+      <strong>Carry Out</strong> = (A AND B) OR (B AND Cin) OR (A AND Cin)<br/>
+      Internally it's built from two half adders + an OR gate. Full adders can be cascaded to add multi-bit numbers (Ripple Carry Adder).
+    </div>
+  </div>
+
+  <div id="adder-ripple" class="adder-section" style="display:none">
+    <div class="card">
+      <div class="card-title">4-Bit Ripple Carry Adder</div>
+      <div class="grid-2">
+        <div>
+          <label>Number A (4-bit binary)</label>
+          <input type="text" id="rca-a" maxlength="4" placeholder="0000" oninput="calcRipple()"/>
+        </div>
+        <div>
+          <label>Number B (4-bit binary)</label>
+          <input type="text" id="rca-b" maxlength="4" placeholder="0000" oninput="calcRipple()"/>
+        </div>
+      </div>
+      <div id="rca-result" style="margin-top:1rem"></div>
+    </div>
+    <div class="info-box">
+      <h4>Ripple Carry Adder</h4>
+      A 4-bit ripple carry adder chains four full adders. The carry-out of each stage "ripples" into the carry-in of the next stage. The first full adder's Cin = 0. This creates a propagation delay — the final result is only valid after carry ripples through all stages.
+    </div>
+  </div>
+
+  <div id="adder-sub" class="adder-section" style="display:none">
+    <div class="card">
+      <div class="card-title">Binary Subtraction using 2's Complement</div>
+      <div class="grid-2">
+        <div>
+          <label>Minuend A (decimal)</label>
+          <input type="number" id="sub-a" placeholder="e.g. 12" oninput="calcSub()"/>
+        </div>
+        <div>
+          <label>Subtrahend B (decimal)</label>
+          <input type="number" id="sub-b" placeholder="e.g. 5" oninput="calcSub()"/>
+        </div>
+      </div>
+      <div id="sub-result" style="margin-top:1rem"></div>
+    </div>
+    <div class="info-box">
+      <h4>Subtraction via 2's Complement</h4>
+      A − B = A + (2's complement of B). This means digital systems never need a dedicated subtractor circuit — the same adder hardware handles subtraction by complementing the second operand and adding 1 to the carry-in.
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════ 7. MUX / DEMUX ═══════════ -->
+<div id="page-mux" class="page">
+<div class="page-wrap">
+  <div class="page-header">
+    <button class="back-btn" onclick="showPage('home')">← Back</button>
+    <h1>🔀 Multiplexer / Demultiplexer Simulator</h1>
+    <p>Simulate how MUX selects one of N inputs and DEMUX routes one input to one of N outputs based on select lines.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Mode</div>
+    <div class="btn-group">
+      <button class="btn btn-sm btn-primary" onclick="setMuxMode('mux')">Multiplexer (MUX)</button>
+      <button class="btn btn-sm btn-secondary" onclick="setMuxMode('demux')">Demultiplexer (DEMUX)</button>
+    </div>
+  </div>
+
+  <div id="mux-section">
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">MUX Controls</div>
+        <label>MUX size</label>
+        <select id="mux-size" onchange="buildMux()">
+          <option value="2">2:1 MUX (1 select line)</option>
+          <option value="4">4:1 MUX (2 select lines)</option>
+          <option value="8">8:1 MUX (3 select lines)</option>
+        </select>
+        <div id="mux-inputs" style="margin-top:1rem;display:flex;flex-direction:column;gap:6px"></div>
+        <div id="mux-selects" style="margin-top:1rem"></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Output</div>
+        <div id="mux-result"></div>
+        <div id="mux-visual" class="mux-visual" style="margin-top:1rem"></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Step-by-Step</div>
+      <div id="mux-steps"></div>
+    </div>
+  </div>
+
+  <div id="demux-section" style="display:none">
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">DEMUX Controls</div>
+        <label>DEMUX size</label>
+        <select id="demux-size" onchange="buildDemux()">
+          <option value="2">1:2 DEMUX (1 select line)</option>
+          <option value="4">1:4 DEMUX (2 select lines)</option>
+        </select>
+        <label style="margin-top:10px">Input Data</label>
+        <select id="demux-input"><option>0</option><option>1</option></select>
+        <div id="demux-selects" style="margin-top:1rem"></div>
+        <button class="btn btn-primary" style="margin-top:12px" onclick="calcDemux()">Route →</button>
+      </div>
+      <div class="card">
+        <div class="card-title">Output Lines</div>
+        <div id="demux-result"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-box">
+    <h4>📖 DLCD Concept — MUX & DEMUX</h4>
+    A <strong>Multiplexer</strong> (MUX) is a "data selector." It picks one of its 2^n input lines based on the binary value on n select lines and routes it to a single output. Used in ALUs, data buses, and function generators.<br/>
+    A <strong>Demultiplexer</strong> (DEMUX) is the reverse — it takes a single input and routes it to one of 2^n output lines based on the select lines. Together, MUX+DEMUX form the backbone of data routing in digital systems.
+  </div>
+</div>
+</div>
+
+<!-- ═══════════ 8. FLIP-FLOP SIMULATOR ═══════════ -->
+<div id="page-flipflop" class="page">
+<div class="page-wrap">
+  <div class="page-header">
+    <button class="back-btn" onclick="showPage('home')">← Back</button>
+    <h1>🔁 Flip-Flop Simulator</h1>
+    <p>Simulate SR, JK, D, and T flip-flops. Apply a clock pulse to see the state transition with full truth table.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Flip-Flop Type</div>
+    <div class="btn-group">
+      <button class="btn btn-sm btn-primary" onclick="selectFF('SR')">SR Flip-Flop</button>
+      <button class="btn btn-sm btn-secondary" onclick="selectFF('JK')">JK Flip-Flop</button>
+      <button class="btn btn-sm btn-secondary" onclick="selectFF('D')">D Flip-Flop</button>
+      <button class="btn btn-sm btn-secondary" onclick="selectFF('T')">T Flip-Flop</button>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">Inputs & State</div>
+      <div id="ff-inputs"></div>
+      <div style="margin-top:1rem">
+        <label>Current State Q</label>
+        <select id="ff-Q">
+          <option value="0">0</option>
+          <option value="1">1</option>
+        </select>
+      </div>
+      <button class="btn btn-primary" style="margin-top:12px" onclick="clockFF()">⏱ Apply Clock Pulse</button>
+    </div>
+    <div class="card">
+      <div class="card-title">State Output</div>
+      <div class="ff-state">
+        <div class="ff-state-box">
+          <div class="ff-state-value zero" id="ff-curr-q">0</div>
+          <div class="ff-state-label">Current Q</div>
+        </div>
+        <div style="font-size:2rem;color:var(--text3)">→</div>
+        <div class="ff-state-box">
+          <div class="ff-state-value zero" id="ff-next-q">?</div>
+          <div class="ff-state-label">Next Q⁺</div>
+        </div>
+      </div>
+      <div id="ff-reason" style="text-align:center;font-size:0.85rem;color:var(--text2);margin-top:0.5rem"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Truth Table</div>
+    <div id="ff-table"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Concept Explanation</div>
+    <div id="ff-explanation"></div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════ 9. COUNTER ═══════════ -->
+<div id="page-counter" class="page">
+<div class="page-wrap">
+  <div class="page-header">
+    <button class="back-btn" onclick="showPage('home')">← Back</button>
+    <h1>📊 Counter Simulator</h1>
+    <p>Simulate a 4-bit synchronous up/down binary counter. See the binary state and counting sequence with flip-flop output visualization.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Controls</div>
+    <div class="btn-group" style="margin-bottom:1rem">
+      <button class="btn btn-sm btn-primary" onclick="setCounterDir('up')" id="cnt-up-btn">▲ Up Counter</button>
+      <button class="btn btn-sm btn-secondary" onclick="setCounterDir('down')" id="cnt-dn-btn">▼ Down Counter</button>
+    </div>
+    <div class="btn-group">
+      <button class="btn btn-primary" onclick="stepCounter()">⏱ Clock Pulse (+1)</button>
+      <button class="btn btn-secondary" onclick="resetCounter()">↺ Reset</button>
+      <button class="btn btn-secondary" id="auto-btn" onclick="toggleAutoCount()">▶ Auto Count</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Binary Output (Q3 Q2 Q1 Q0)</div>
+    <div class="counter-bits" id="counter-bits">
+      <div class="counter-bit zero">0</div>
+      <div class="counter-bit zero">0</div>
+      <div class="counter-bit zero">0</div>
+      <div class="counter-bit zero">0</div>
+    </div>
+    <div class="counter-display" id="counter-display">0</div>
+    <div style="text-align:center;color:var(--text2);font-size:0.85rem">Decimal value</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Counting Sequence Log</div>
+    <div id="counter-log" style="max-height:200px;overflow-y:auto;display:flex;flex-direction:column;gap:4px"></div>
+  </div>
+
+  <div class="info-box">
+    <h4>📖 DLCD Concept — Synchronous Counter</h4>
+    A <strong>synchronous counter</strong> has all flip-flops triggered by the same clock edge. This eliminates ripple delay found in asynchronous counters.<br/>
+    A 4-bit counter uses <strong>4 T or JK flip-flops</strong>. The LSB (Q0) toggles every clock. Q1 toggles when Q0=1. Q2 toggles when Q0=Q1=1, and so on — this is the toggle condition for each bit.<br/>
+    The counter cycles through 2^4 = <strong>16 states</strong> (0000 to 1111) before wrapping back. Down counters use the complemented outputs of each flip-flop.
+  </div>
+</div>
+</div>
+
+<!-- ═══════════ 10. STUDY CENTER ═══════════ -->
+<div id="page-study" class="page">
+<div class="page-wrap">
+  <div class="page-header">
+    <button class="back-btn" onclick="showPage('home')">← Back</button>
+    <h1>📖 Study Center</h1>
+    <p>Quick-reference notes, formulas, truth tables, and key concepts organized by DLCD topic.</p>
+  </div>
+
+  <div class="topic-tabs" id="study-tabs">
+    <button class="topic-tab active" onclick="showTopic('num')">Number Systems</button>
+    <button class="topic-tab" onclick="showTopic('complement')">Complements</button>
+    <button class="topic-tab" onclick="showTopic('gates')">Logic Gates</button>
+    <button class="topic-tab" onclick="showTopic('boolean')">Boolean Laws</button>
+    <button class="topic-tab" onclick="showTopic('kmap')">K-Map</button>
+    <button class="topic-tab" onclick="showTopic('adder')">Adders</button>
+    <button class="topic-tab" onclick="showTopic('mux')">MUX/DEMUX</button>
+    <button class="topic-tab" onclick="showTopic('ff')">Flip-Flops</button>
+    <button class="topic-tab" onclick="showTopic('counter')">Counters</button>
+  </div>
+
+  <!-- Number Systems -->
+  <div class="topic-content active" id="topic-num">
+    <div class="card">
+      <div class="card-title">Number Systems — Quick Reference</div>
+      <div class="info-box" style="margin-bottom:1rem">
+        <h4>The Four Bases</h4>
+        <strong>Binary (2)</strong>: digits 0,1 — used inside CPUs and logic circuits.<br/>
+        <strong>Decimal (10)</strong>: digits 0–9 — human everyday system.<br/>
+        <strong>Octal (8)</strong>: digits 0–7 — groups binary into 3-bit chunks (used in Unix file permissions).<br/>
+        <strong>Hexadecimal (16)</strong>: digits 0–9, A–F — groups binary into 4-bit nibbles (used in memory addresses, colors).
+      </div>
+      <div class="card-title">Key Formulas</div>
+      <span class="formula-chip">Decimal → Binary: repeated ÷2, collect remainders</span>
+      <span class="formula-chip">Decimal → Octal: repeated ÷8</span>
+      <span class="formula-chip">Decimal → Hex: repeated ÷16</span>
+      <span class="formula-chip">Binary → Octal: group 3 bits from right</span>
+      <span class="formula-chip">Binary → Hex: group 4 bits from right</span>
+      <span class="formula-chip">Positional value: dₙ × rⁿ</span>
+    </div>
+    <div class="card">
+      <div class="card-title">Hex ↔ Decimal Table (0–15)</div>
+      <table class="truth-table">
+        <tr><th>Decimal</th><th>Binary</th><th>Octal</th><th>Hex</th></tr>
+        <tr><td>0</td><td>0000</td><td>0</td><td>0</td></tr>
+        <tr><td>1</td><td>0001</td><td>1</td><td>1</td></tr>
+        <tr><td>2</td><td>0010</td><td>2</td><td>2</td></tr>
+        <tr><td>3</td><td>0011</td><td>3</td><td>3</td></tr>
+        <tr><td>4</td><td>0100</td><td>4</td><td>4</td></tr>
+        <tr><td>5</td><td>0101</td><td>5</td><td>5</td></tr>
+        <tr><td>6</td><td>0110</td><td>6</td><td>6</td></tr>
+        <tr><td>7</td><td>0111</td><td>7</td><td>7</td></tr>
+        <tr><td>8</td><td>1000</td><td>10</td><td>8</td></tr>
+        <tr><td>9</td><td>1001</td><td>11</td><td>9</td></tr>
+        <tr><td>10</td><td>1010</td><td>12</td><td>A</td></tr>
+        <tr><td>11</td><td>1011</td><td>13</td><td>B</td></tr>
+        <tr><td>12</td><td>1100</td><td>14</td><td>C</td></tr>
+        <tr><td>13</td><td>1101</td><td>15</td><td>D</td></tr>
+        <tr><td>14</td><td>1110</td><td>16</td><td>E</td></tr>
+        <tr><td>15</td><td>1111</td><td>17</td><td>F</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- Complements -->
+  <div class="topic-content" id="topic-complement">
+    <div class="card">
+      <div class="card-title">Complements — Quick Reference</div>
+      <div class="info-box" style="margin-bottom:1rem">
+        <h4>Why Complements?</h4>
+        Digital subtraction is implemented as addition using the 2's complement. This eliminates the need for a separate subtractor circuit — saves chip area and cost.
+      </div>
+      <div class="card-title">Formulas</div>
+      <span class="formula-chip">1's Complement = Flip all bits</span>
+      <span class="formula-chip">2's Complement = 1's complement + 1</span>
+      <span class="formula-chip">A − B = A + (2's complement of B)</span>
+      <span class="formula-chip">Range (n-bit): −2^(n-1) to 2^(n-1)−1</span>
+    </div>
+    <div class="card">
+      <div class="card-title">8-bit Example: Represent −5</div>
+      <ol class="steps">
+        <li class="step"><span class="step-num">1</span><span class="step-text">Decimal 5 in binary: <code>00000101</code></span></li>
+        <li class="step"><span class="step-num">2</span><span class="step-text">1's complement: flip all bits → <code>11111010</code></span></li>
+        <li class="step"><span class="step-num">3</span><span class="step-text">2's complement: add 1 → <code>11111011</code> = −5 in signed 8-bit</span></li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- Gates -->
+  <div class="topic-content" id="topic-gates">
+    <div class="card">
+      <div class="card-title">Logic Gates Summary</div>
+      <table class="truth-table">
+        <tr><th>Gate</th><th>Symbol</th><th>Expression</th><th>Output = 1 when...</th></tr>
+        <tr><td>AND</td><td>·</td><td>Y = A·B</td><td>All inputs are 1</td></tr>
+        <tr><td>OR</td><td>+</td><td>Y = A+B</td><td>At least one input is 1</td></tr>
+        <tr><td>NOT</td><td>'</td><td>Y = A'</td><td>Input is 0</td></tr>
+        <tr><td>NAND</td><td>↑</td><td>Y = (A·B)'</td><td>At least one input is 0</td></tr>
+        <tr><td>NOR</td><td>↓</td><td>Y = (A+B)'</td><td>All inputs are 0</td></tr>
+        <tr><td>XOR</td><td>⊕</td><td>Y = A⊕B</td><td>Inputs are different</td></tr>
+        <tr><td>XNOR</td><td>⊙</td><td>Y = (A⊕B)'</td><td>Inputs are equal</td></tr>
+      </table>
+    </div>
+    <div class="warn-box">
+      <h4>Universal Gates</h4>
+      NAND and NOR are called <strong>universal gates</strong> because any logic function (AND, OR, NOT, XOR, etc.) can be implemented using only NAND gates, or only NOR gates. This is economically important in chip design.
+    </div>
+  </div>
+
+  <!-- Boolean -->
+  <div class="topic-content" id="topic-boolean">
+    <div class="card">
+      <div class="card-title">Boolean Algebra Laws</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px">
+        <div class="info-box"><h4>Identity Law</h4>A + 0 = A<br/>A · 1 = A</div>
+        <div class="info-box"><h4>Null/Annulment Law</h4>A + 1 = 1<br/>A · 0 = 0</div>
+        <div class="info-box"><h4>Idempotent Law</h4>A + A = A<br/>A · A = A</div>
+        <div class="info-box"><h4>Complement Law</h4>A + A' = 1<br/>A · A' = 0</div>
+        <div class="info-box"><h4>Involution (Double NOT)</h4>(A')' = A</div>
+        <div class="info-box"><h4>Commutative Law</h4>A + B = B + A<br/>A · B = B · A</div>
+        <div class="info-box"><h4>Associative Law</h4>A + (B + C) = (A + B) + C<br/>A(BC) = (AB)C</div>
+        <div class="info-box"><h4>Distributive Law</h4>A(B + C) = AB + AC<br/>A + BC = (A+B)(A+C)</div>
+        <div class="info-box"><h4>Absorption Law</h4>A + AB = A<br/>A(A + B) = A</div>
+        <div class="info-box"><h4>De Morgan's Theorem</h4>(AB)' = A' + B'<br/>(A + B)' = A'B'</div>
+        <div class="info-box"><h4>Consensus Theorem</h4>AB + A'C + BC = AB + A'C</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- K-Map -->
+  <div class="topic-content" id="topic-kmap">
+    <div class="card">
+      <div class="card-title">Karnaugh Map Rules</div>
+      <div class="info-box">
+        <h4>Grouping Rules</h4>
+        <strong>Group sizes</strong> must be powers of 2: 1, 2, 4, 8, 16.<br/>
+        <strong>Groups can wrap around</strong> edges (top–bottom, left–right) — it's a torus!<br/>
+        <strong>Cells can belong to multiple groups</strong> — use the largest possible groups.<br/>
+        <strong>Each group eliminates one variable</strong> per doubling in size.<br/>
+        <strong>Gray code order</strong> (00, 01, 11, 10) ensures adjacent cells differ by only 1 bit.
+      </div>
+      <div class="card-title" style="margin-top:1rem">SOP Minimization Rules</div>
+      <ol class="steps">
+        <li class="step"><span class="step-num">1</span><span class="step-text">Plot all <strong>minterms (1s)</strong> in the K-map</span></li>
+        <li class="step"><span class="step-num">2</span><span class="step-text">Identify <strong>essential prime implicants</strong> (groups that cover at least one 1 not covered by any other group)</span></li>
+        <li class="step"><span class="step-num">3</span><span class="step-text">Form the <strong>largest possible groups</strong> of 1s</span></li>
+        <li class="step"><span class="step-num">4</span><span class="step-text">Write the <strong>product term</strong> for each group — include only variables that do NOT change within the group</span></li>
+        <li class="step"><span class="step-num">5</span><span class="step-text">OR all product terms together for the <strong>minimal SOP</strong></span></li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- Adder -->
+  <div class="topic-content" id="topic-adder">
+    <div class="card">
+      <div class="card-title">Adder Circuits Summary</div>
+      <table class="truth-table">
+        <tr><th>Type</th><th>Inputs</th><th>Outputs</th><th>Sum Logic</th><th>Carry Logic</th></tr>
+        <tr><td>Half Adder</td><td>A, B</td><td>S, C</td><td>A XOR B</td><td>A AND B</td></tr>
+        <tr><td>Full Adder</td><td>A, B, Cin</td><td>S, Cout</td><td>A XOR B XOR Cin</td><td>(A·B)+(B·Cin)+(A·Cin)</td></tr>
+      </table>
+      <div class="info-box" style="margin-top:1rem">
+        <h4>Ripple Carry Adder vs Carry Look-Ahead</h4>
+        Ripple Carry Adder (RCA) — simple but slow: each adder must wait for the carry from the previous stage.<br/>
+        Carry Look-Ahead Adder (CLA) — fast: calculates all carries in advance using "generate" (G = A·B) and "propagate" (P = A XOR B) signals.
+      </div>
+    </div>
+  </div>
+
+  <!-- MUX -->
+  <div class="topic-content" id="topic-mux">
+    <div class="card">
+      <div class="card-title">MUX / DEMUX Summary</div>
+      <div class="info-box">
+        <h4>MUX — Data Selector</h4>
+        2:1 MUX: Y = S'·I₀ + S·I₁ (S = select line)<br/>
+        4:1 MUX: 2 select lines, 4 inputs, 1 output<br/>
+        8:1 MUX: 3 select lines, 8 inputs, 1 output<br/>
+        <strong>Applications</strong>: ALU input selection, function generators, data routing, bus systems
+      </div>
+      <div class="warn-box" style="margin-top:0.5rem">
+        <h4>DEMUX — Data Distributor</h4>
+        1:2 DEMUX: 2 output lines, 1 select line<br/>
+        1:4 DEMUX: 4 output lines, 2 select lines<br/>
+        <strong>Applications</strong>: memory address decoding, display control, output port selection
+      </div>
+    </div>
+  </div>
+
+  <!-- Flip-Flops -->
+  <div class="topic-content" id="topic-ff">
+    <div class="card">
+      <div class="card-title">Flip-Flop Excitation Tables</div>
+      <div class="grid-2" style="gap:1rem">
+        <div>
+          <div style="color:var(--text2);font-size:0.8rem;margin-bottom:6px;font-weight:600">SR Flip-Flop</div>
+          <table class="truth-table">
+            <tr><th>S</th><th>R</th><th>Q⁺</th><th>Condition</th></tr>
+            <tr><td>0</td><td>0</td><td>Q</td><td>No change</td></tr>
+            <tr><td>0</td><td>1</td><td class="lo">0</td><td>Reset</td></tr>
+            <tr><td>1</td><td>0</td><td class="hi">1</td><td>Set</td></tr>
+            <tr><td>1</td><td>1</td><td>X</td><td>Invalid</td></tr>
+          </table>
+        </div>
+        <div>
+          <div style="color:var(--text2);font-size:0.8rem;margin-bottom:6px;font-weight:600">JK Flip-Flop</div>
+          <table class="truth-table">
+            <tr><th>J</th><th>K</th><th>Q⁺</th><th>Condition</th></tr>
+            <tr><td>0</td><td>0</td><td>Q</td><td>No change</td></tr>
+            <tr><td>0</td><td>1</td><td class="lo">0</td><td>Reset</td></tr>
+            <tr><td>1</td><td>0</td><td class="hi">1</td><td>Set</td></tr>
+            <tr><td>1</td><td>1</td><td>Q'</td><td>Toggle</td></tr>
+          </table>
+        </div>
+        <div>
+          <div style="color:var(--text2);font-size:0.8rem;margin-bottom:6px;font-weight:600">D Flip-Flop</div>
+          <table class="truth-table">
+            <tr><th>D</th><th>Q⁺</th><th>Condition</th></tr>
+            <tr><td class="lo">0</td><td class="lo">0</td><td>Reset</td></tr>
+            <tr><td class="hi">1</td><td class="hi">1</td><td>Set</td></tr>
+          </table>
+        </div>
+        <div>
+          <div style="color:var(--text2);font-size:0.8rem;margin-bottom:6px;font-weight:600">T Flip-Flop</div>
+          <table class="truth-table">
+            <tr><th>T</th><th>Q⁺</th><th>Condition</th></tr>
+            <tr><td class="lo">0</td><td>Q</td><td>No change</td></tr>
+            <tr><td class="hi">1</td><td>Q'</td><td>Toggle</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Counter -->
+  <div class="topic-content" id="topic-counter">
+    <div class="card">
+      <div class="card-title">Counter Types</div>
+      <table class="truth-table">
+        <tr><th>Type</th><th>Clock</th><th>Speed</th><th>Complexity</th><th>Use Case</th></tr>
+        <tr><td>Asynchronous (Ripple)</td><td>Each FF from prev</td><td>Slow (ripple delay)</td><td>Simple</td><td>Low speed, simple apps</td></tr>
+        <tr><td>Synchronous</td><td>All FFs together</td><td>Fast</td><td>Moderate</td><td>High-speed digital systems</td></tr>
+        <tr><td>Ring Counter</td><td>Synchronous</td><td>Fast</td><td>Simple</td><td>Shift registers, sequence gen</td></tr>
+        <tr><td>Johnson Counter</td><td>Synchronous</td><td>Fast</td><td>Simple</td><td>2n states with n flip-flops</td></tr>
+      </table>
+      <div class="info-box" style="margin-top:1rem">
+        <h4>4-bit Up Counter Sequence</h4>
+        0000 → 0001 → 0010 → 0011 → 0100 → 0101 → 0110 → 0111 → 1000 → 1001 → 1010 → 1011 → 1100 → 1101 → 1110 → 1111 → (wraps to) 0000
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════
+     ANTIGRAVITY FRAMEWORK JS v1.0
+     All interactive logic below
+═══════════════════════════════ -->
+<script>
+/* ══════════ NAVIGATION ══════════ */
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-links button').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  const navBtn = document.getElementById('nav-' + id);
+  if (navBtn) navBtn.classList.add('active');
+  window.scrollTo(0,0);
+
+  // Initialize pages on first visit
+  if (id === 'gates') initGates();
+  if (id === 'kmap') initKmap();
+  if (id === 'flipflop') initFF();
+  if (id === 'mux') { buildMux(); }
+  if (id === 'counter') initCounter();
+}
+
+/* ══════════ 1. NUMBER SYSTEM CONVERTER ══════════ */
+function nsConvert() {
+  const raw = document.getElementById('ns-input').value.trim();
+  const fromBase = parseInt(document.getElementById('ns-from').value);
+  if (!raw) { document.getElementById('ns-results').innerHTML = '<p style="color:var(--text3);font-size:0.85rem">Enter a number.</p>'; document.getElementById('ns-steps').innerHTML = ''; return; }
+
+  // Validate input
+  const validChars = { 2:'01', 8:'01234567', 10:'0123456789', 16:'0123456789ABCDEFabcdef' };
+  for (let ch of raw.toUpperCase()) {
+    if (!validChars[fromBase].includes(ch)) {
+      document.getElementById('ns-results').innerHTML = `<p style="color:var(--red);font-size:0.85rem">Invalid character '${ch}' for base ${fromBase}.</p>`;
+      return;
+    }
+  }
+
+  const decimal = parseInt(raw, fromBase);
+  const bin = decimal.toString(2);
+  const oct = decimal.toString(8);
+  const dec = decimal.toString(10);
+  const hex = decimal.toString(16).toUpperCase();
+
+  document.getElementById('ns-results').innerHTML = `
+    <div style="display:flex;flex-direction:column;gap:8px">
+      ${makeResult('Binary (2)', bin, fromBase===2)}
+      ${makeResult('Decimal (10)', dec, fromBase===10)}
+      ${makeResult('Octal (8)', oct, fromBase===8)}
+      ${makeResult('Hexadecimal (16)', hex, fromBase===16)}
+    </div>`;
+
+  // Generate steps
+  let stepsHTML = '<ul class="steps">';
+  stepsHTML += `<li class="step"><span class="step-num">1</span><span class="step-text">Read input: <code>${raw}</code> in base ${fromBase}</span></li>`;
+  stepsHTML += `<li class="step"><span class="step-num">2</span><span class="step-text"><strong>Convert to Decimal first:</strong> multiply each digit by base^position:<br/>`;
+
+  const digits = raw.toUpperCase().split('');
+  const hexMap = {A:10,B:11,C:12,D:13,E:14,F:15};
+  let calcStr = digits.map((d,i) => {
+    const val = isNaN(parseInt(d)) ? hexMap[d] : parseInt(d);
+    const pos = digits.length - 1 - i;
+    return `${val} × ${fromBase}<sup>${pos}</sup>`;
+  }).join(' + ');
+  stepsHTML += `${calcStr} = <strong>${decimal}</strong></span></li>`;
+
+  if (fromBase !== 2) {
+    stepsHTML += buildDivSteps(decimal, 2, 'Binary');
+  }
+  if (fromBase !== 16) {
+    stepsHTML += buildDivSteps(decimal, 16, 'Hexadecimal');
+  }
+  stepsHTML += '</ul>';
+  document.getElementById('ns-steps').innerHTML = stepsHTML;
+}
+
+function makeResult(label, val, isSource) {
+  return `<div class="result-box" style="${isSource?'border-color:var(--green)':''}">
+    <div class="result-label">${label}${isSource?' (source)':''}</div>
+    <div class="result-value">${val}</div>
+  </div>`;
+}
+
+function buildDivSteps(decimal, base, name) {
+  let n = decimal, steps = [], rem = [];
+  if (n === 0) return `<li class="step"><span class="step-num">→</span><span class="step-text">${name}: <code>0</code></span></li>`;
+  while (n > 0) {
+    rem.push((n % base).toString(base).toUpperCase());
+    steps.push(`${n} ÷ ${base} = ${Math.floor(n/base)} remainder <strong>${(n%base).toString(base).toUpperCase()}</strong>`);
+    n = Math.floor(n / base);
+  }
+  const result = rem.reverse().join('');
+  let html = `<li class="step"><span class="step-num">→</span><span class="step-text"><strong>Convert to ${name} (divide by ${base}):</strong><br/>`;
+  html += steps.join('<br/>') + '<br/>Read remainders bottom-up: <code>' + result + '</code></span></li>';
+  return html;
+}
+
+/* ══════════ 2. COMPLEMENT CALCULATOR ══════════
+   FIX: Overflow in 2's complement has NOTHING to do with carry-out.
+   The carry-out from the MSB is always discarded in 2's complement arithmetic.
+   Overflow (special case) occurs ONLY when the input is the most-negative number
+   representable in n bits, i.e. 1 followed by all 0s (e.g. 1000 for 4-bit).
+   In that case, 2's complement of the number equals itself — no positive counterpart exists.
+   All other inputs, including all-zeros, produce correct results with NO overflow.
+   Examples:
+     0000 (4-bit) → 2's comp = 0000, overflow = NO  (it's just zero)
+     1000 (4-bit) → 2's comp = 1000, overflow = YES (most negative: −8 has no +8 in 4-bit)
+     1111 (4-bit) → 2's comp = 0001, overflow = NO
+══════════════════════════════════════════════ */
+function calcComplement() {
+  const raw = document.getElementById('comp-input').value.trim();
+  const bits = parseInt(document.getElementById('comp-bits').value);
+  if (!raw || !/^[01]+$/.test(raw)) {
+    document.getElementById('comp-results').innerHTML = '<p style="color:var(--text3);font-size:0.85rem">Enter a valid binary number (0s and 1s only).</p>';
+    document.getElementById('comp-steps').innerHTML = '';
+    return;
+  }
+
+  // Pad/truncate to selected bit width
+  const padded = raw.padStart(bits, '0').slice(-bits);
+
+  // 1's complement: flip every bit
+  const ones = padded.split('').map(b => b === '0' ? '1' : '0').join('');
+
+  // 2's complement: add 1 to 1's complement, carry-out is DISCARDED (truncate to n bits)
+  let carry = 1, twos = '';
+  for (let i = ones.length - 1; i >= 0; i--) {
+    const sum = parseInt(ones[i]) + carry;
+    twos = (sum % 2) + twos;
+    carry = Math.floor(sum / 2);
+  }
+  // carry is intentionally ignored — 2's complement always truncates to n bits
+
+  // CORRECT overflow rule:
+  // Overflow occurs ONLY when the number is the most-negative n-bit value.
+  // That is: MSB = 1 and all remaining bits = 0  →  e.g. 1000 (4-bit), 10000000 (8-bit)
+  // Because negate(−2^(n-1)) = +2^(n-1), which cannot be represented in signed n-bit.
+  const isMostNegative = padded[0] === '1' && padded.slice(1).split('').every(b => b === '0');
+  // Special case: all-zeros → 2's complement is 0000, no overflow
+  const isAllZero = padded.split('').every(b => b === '0');
+  const overflow = isMostNegative && !isAllZero;
+
+  const decimalOrig = parseInt(padded, 2);
+  // Interpret original as signed value for display
+  const signedOrig = padded[0] === '1' ? decimalOrig - Math.pow(2, bits) : decimalOrig;
+
+  let overflowNote = '';
+  if (overflow) {
+    overflowNote = `<div style="margin-top:8px;padding:8px 12px;background:rgba(248,113,113,0.1);border:1px solid rgba(248,113,113,0.3);border-radius:8px;font-size:0.8rem;color:var(--red)">
+      ⚠ <strong>Overflow!</strong> This is the most-negative ${bits}-bit number (−${decimalOrig}). Its 2's complement equals itself because +${decimalOrig} cannot be represented in ${bits}-bit signed notation.
+    </div>`;
+  }
+
+  document.getElementById('comp-results').innerHTML = `
+    <div style="display:flex;flex-direction:column;gap:8px">
+      ${makeResult('Original (padded to ' + bits + '-bit)', padded, true)}
+      ${makeResult("1's Complement", ones, false)}
+      ${makeResult("2's Complement" + (overflow ? ' ⚠ OVERFLOW' : ''), twos, false)}
+    </div>
+    <div style="margin-top:8px;font-size:0.8rem;color:var(--text2)">
+      Unsigned value: <strong style="color:var(--text)">${decimalOrig}</strong> &nbsp;|&nbsp;
+      Signed value: <strong style="color:var(--text)">${signedOrig}</strong><br/>
+      2's complement represents: <strong style="color:${overflow ? 'var(--red)' : 'var(--accent)'}">−${decimalOrig}</strong> in signed ${bits}-bit
+    </div>
+    ${overflowNote}`;
+
+  document.getElementById('comp-steps').innerHTML = `
+    <ul class="steps">
+      <li class="step"><span class="step-num">1</span><span class="step-text">Input: <code>${raw}</code> → padded to ${bits} bits: <code>${padded}</code> (unsigned = ${decimalOrig})</span></li>
+      <li class="step"><span class="step-num">2</span><span class="step-text"><strong>1's Complement:</strong> Flip each bit (0↔1):<br/>
+        <code>${padded}</code> → <code>${ones}</code></span></li>
+      <li class="step"><span class="step-num">3</span><span class="step-text"><strong>2's Complement:</strong> Add 1 to 1's complement (carry-out beyond ${bits} bits is discarded):<br/>
+        <code>${ones}</code> + 1 = <code>${twos}</code></span></li>
+      <li class="step"><span class="step-num">4</span><span class="step-text"><strong>Overflow check:</strong> Overflow happens ONLY if input is the most-negative number (MSB=1, rest=0).<br/>
+        Input <code>${padded}</code>: MSB=${padded[0]}, rest="${padded.slice(1)}" → <strong style="color:${overflow?'var(--red)':'var(--green)'}">${overflow ? 'OVERFLOW ⚠' : 'No overflow ✓'}</strong></span></li>
+      <li class="step"><span class="step-num">5</span><span class="step-text">Final: 2's complement of <code>${padded}</code> = <code>${twos}</code>${overflow?' (equals original — overflow condition)':' = −'+decimalOrig+' in signed '+bits+'-bit'}</span></li>
+    </ul>`;
+}
+
+/* ══════════ 3. LOGIC GATE SIMULATOR ══════════ */
+let gateState = { gate: 'AND', A: 0, B: 0 };
+
+const gateData = {
+  AND:  { expr:'Y = A · B', fn:(a,b)=>a&b, unary:false, info:'AND gate outputs 1 ONLY when ALL inputs are 1. It implements logical multiplication (conjunction). In electronics, it requires both switches to be closed for current to flow (series circuit).' },
+  OR:   { expr:'Y = A + B', fn:(a,b)=>a|b, unary:false, info:'OR gate outputs 1 when AT LEAST ONE input is 1. It implements logical addition (disjunction). In electronics, it requires at least one switch closed (parallel circuit).' },
+  NOT:  { expr:"Y = A'",    fn:(a,b)=>a^1, unary:true,  info:"NOT gate (inverter) outputs the complement of its single input. It's the only 1-input gate. Every logic system needs inversion — NOT gates are fundamental building blocks of all circuits." },
+  NAND: { expr:"Y = (A·B)'",fn:(a,b)=>(a&b)^1, unary:false, info:'NAND = NOT AND. It is a UNIVERSAL GATE — any logic function can be built using only NAND gates. This includes AND, OR, NOT, XOR, and even full adders. NAND is cheaper to fabricate than AND in CMOS.' },
+  NOR:  { expr:"Y = (A+B)'",fn:(a,b)=>(a|b)^1, unary:false, info:'NOR = NOT OR. Also a UNIVERSAL GATE. NOR gates can implement any Boolean function. It is the complement of OR. NOR-only design is used in certain gate array implementations.' },
+  XOR:  { expr:'Y = A ⊕ B', fn:(a,b)=>a^b, unary:false, info:'XOR (Exclusive OR) outputs 1 when inputs DIFFER. It detects inequality. Used in: adder Sum circuits, parity generators/checkers, error detection codes (CRC), and encryption (one-time pad XOR).' },
+  XNOR: { expr:"Y = (A⊕B)'",fn:(a,b)=>(a^b)^1, unary:false, info:'XNOR (Exclusive NOR) outputs 1 when inputs are EQUAL. It is a digital equality detector. Used in: comparators, parity checkers (even parity), and identity circuits.' }
+};
+
+function initGates() {
+  selectGate('AND');
+}
+
+function selectGate(g) {
+  gateState.gate = g;
+  document.querySelectorAll('#page-gates .btn').forEach(b => {
+    b.className = b.textContent === g ? 'btn btn-sm btn-primary' : 'btn btn-sm btn-secondary';
+  });
+  const info = gateData[g];
+  document.getElementById('gate-B-row').style.opacity = info.unary ? '0.3' : '1';
+  document.getElementById('gate-B-row').style.pointerEvents = info.unary ? 'none' : 'auto';
+  document.getElementById('gate-expression').textContent = info.expr;
+  updateGateOutput();
+  renderGateTruthTable();
+  renderGateExplanation();
+}
+
+function toggleGateInput(inp) {
+  gateState[inp] ^= 1;
+  const el = document.getElementById('gate-' + inp + '-val');
+  el.textContent = gateState[inp];
+  el.className = 'toggle-value ' + (gateState[inp] ? 'on' : 'off');
+  updateGateOutput();
+  renderGateTruthTable();
+}
+
+function updateGateOutput() {
+  const { gate, A, B } = gateState;
+  const output = gateData[gate].fn(A, B);
+  const el = document.getElementById('gate-output');
+  el.textContent = output;
+  el.style.color = output ? 'var(--green)' : 'var(--red)';
+}
+
+function renderGateTruthTable() {
+  const { gate, A, B } = gateState;
+  const info = gateData[gate];
+  let html = '<table class="truth-table">';
+  if (info.unary) {
+    html += '<tr><th>A</th><th>Y</th></tr>';
+    for (let a=0;a<=1;a++) {
+      const y = info.fn(a,0);
+      const active = a===A;
+      html += `<tr class="${active?'highlight':''}"><td>${a}</td><td class="${y?'hi':'lo'}">${y}</td></tr>`;
+    }
+  } else {
+    html += '<tr><th>A</th><th>B</th><th>Y</th></tr>';
+    for (let a=0;a<=1;a++) for (let b=0;b<=1;b++) {
+      const y = info.fn(a,b);
+      const active = a===A && b===B;
+      html += `<tr class="${active?'highlight':''}"><td>${a}</td><td>${b}</td><td class="${y?'hi':'lo'}">${y}</td></tr>`;
+    }
+  }
+  html += '</table>';
+  document.getElementById('gate-truth-table').innerHTML = html;
+}
+
+function renderGateExplanation() {
+  const { gate } = gateState;
+  const info = gateData[gate];
+  const output = info.fn(gateState.A, gateState.B);
+  document.getElementById('gate-explanation').innerHTML = `
+    <div class="info-box">
+      <h4>${gate} Gate — ${info.expr}</h4>
+      ${info.info}
+    </div>
+    <ul class="steps" style="margin-top:8px">
+      <li class="step"><span class="step-num">→</span><span class="step-text">
+        Current inputs: A = <strong>${gateState.A}</strong>, ${info.unary?'':'B = <strong>'+gateState.B+'</strong>, '}Output Y = <strong style="color:${output?'var(--green)':'var(--red)'}">${output}</strong>
+      </span></li>
+    </ul>`;
+}
+
+/* ══════════ 4. BOOLEAN SIMPLIFIER ══════════
+   FIX: Full dynamic parser + law-by-law engine.
+
+   ARCHITECTURE:
+   1. Tokeniser  → breaks input into tokens (variables, operators, parens)
+   2. Parser     → builds a canonical internal representation (list of AND-terms OR'd together = SOP)
+   3. Simplifier → applies Boolean laws iteratively until no further reduction is possible:
+        Idempotent   : A+A=A,  A·A=A
+        Complement   : A+A'=1, A·A'=0
+        Identity     : A+0=A,  A·1=A
+        Null         : A+1=1,  A·0=0
+        Double-NOT   : A''=A
+        Absorption   : A+AB=A, A(A+B)=A
+        Consensus    : AB+A'C+BC = AB+A'C
+        Commutative  : reorder terms canonically so A+B = B+A normalises to same form
+        De Morgan    : applied when NOT wraps an entire sub-expression
+   4. Renderer   → converts internal form back to display string + records each step
+
+   Input syntax accepted:
+     · Variables: any single uppercase letter (A-Z)
+     · AND: nothing (AB), dot (A.B or A·B), asterisk (A*B)
+     · OR : + (A+B)
+     · NOT: apostrophe after variable (A'), or leading ~ or ! (not recommended)
+     · Parens: ()
+     · Spaces ignored
+     · 0 and 1 literals supported
+══════════════════════════════════════════════ */
+
+function boolSelectExpr() {
+  const val = document.getElementById('bool-select').value;
+  if (val) document.getElementById('bool-input').value = val;
+}
+
+/* ── TOKENISER ── */
+function boolTokenise(expr) {
+  // Normalise: remove spaces, replace · and * with nothing (implicit AND handled in parser)
+  const s = expr.replace(/\s+/g, '').replace(/[·*]/g, '.');
+  const tokens = [];
+  let i = 0;
+  while (i < s.length) {
+    const ch = s[i];
+    if (/[A-Z01]/.test(ch)) {
+      // collect NOT apostrophes immediately following
+      let notCount = 0;
+      let j = i + 1;
+      while (j < s.length && s[j] === "'") { notCount++; j++; }
+      tokens.push({ type: 'VAR', name: ch, nots: notCount });
+      i = j;
+    } else if (ch === '+') {
+      tokens.push({ type: 'OR' }); i++;
+    } else if (ch === '.') {
+      tokens.push({ type: 'AND' }); i++;
+    } else if (ch === '(') {
+      tokens.push({ type: 'LPAREN' }); i++;
+    } else if (ch === ')') {
+      // collect apostrophes after closing paren
+      let notCount = 0;
+      let j = i + 1;
+      while (j < s.length && s[j] === "'") { notCount++; j++; }
+      tokens.push({ type: 'RPAREN', nots: notCount }); i = j;
+    } else if (ch === "'" ) {
+      // stray apostrophe — attach to previous token if VAR
+      if (tokens.length && tokens[tokens.length-1].type === 'VAR') {
+        tokens[tokens.length-1].nots++;
+      }
+      i++;
+    } else if (ch === '~' || ch === '!') {
+      tokens.push({ type: 'NOT' }); i++;
+    } else {
+      i++; // skip unknown chars
+    }
+  }
+  return tokens;
+}
+
+/* ── RECURSIVE DESCENT PARSER → AST ── */
+// AST node types: {t:'var', name, inv} | {t:'and', args} | {t:'or', args} | {t:'not', arg} | {t:'lit', val:0|1}
+function boolParse(tokens) {
+  let pos = 0;
+  function peek() { return tokens[pos]; }
+  function consume() { return tokens[pos++]; }
+  function parseOr() {
+    let left = parseAnd();
+    while (peek() && peek().type === 'OR') {
+      consume();
+      const right = parseAnd();
+      left = { t: 'or', args: flattenOr(left, right) };
+    }
+    return left;
+  }
+  function parseAnd() {
+    let left = parseNot();
+    while (peek() && peek().type !== 'OR' && peek().type !== 'RPAREN' && peek().type !== undefined) {
+      const p = peek();
+      if (p.type === 'AND') consume();
+      else if (p.type === 'VAR' || p.type === 'LPAREN' || p.type === 'NOT') { /* implicit AND */ }
+      else break;
+      const right = parseNot();
+      left = { t: 'and', args: flattenAnd(left, right) };
+    }
+    return left;
+  }
+  function parseNot() {
+    if (peek() && peek().type === 'NOT') {
+      consume();
+      const arg = parseAtom();
+      return { t: 'not', arg };
+    }
+    return parseAtom();
+  }
+  function parseAtom() {
+    const tok = peek();
+    if (!tok) return { t: 'lit', val: 0 };
+    if (tok.type === 'VAR') {
+      consume();
+      let node = tok.name === '0' ? { t: 'lit', val: 0 } : tok.name === '1' ? { t: 'lit', val: 1 } : { t: 'var', name: tok.name, inv: false };
+      // apply trailing apostrophes
+      for (let k = 0; k < tok.nots; k++) node = { t: 'not', arg: node };
+      return node;
+    }
+    if (tok.type === 'LPAREN') {
+      consume();
+      const inner = parseOr();
+      const rp = peek();
+      if (rp && rp.type === 'RPAREN') {
+        consume();
+        let node = inner;
+        for (let k = 0; k < (rp.nots || 0); k++) node = { t: 'not', arg: node };
+        return node;
+      }
+      return inner;
+    }
+    consume();
+    return { t: 'lit', val: 0 };
+  }
+  function flattenOr(a, b) {
+    const aa = a.t === 'or' ? a.args : [a];
+    const bb = b.t === 'or' ? b.args : [b];
+    return [...aa, ...bb];
+  }
+  function flattenAnd(a, b) {
+    const aa = a.t === 'and' ? a.args : [a];
+    const bb = b.t === 'and' ? b.args : [b];
+    return [...aa, ...bb];
+  }
+  return parseOr();
+}
+
+/* ── AST → STRING (display) ── */
+function astToStr(node) {
+  if (!node) return '?';
+  if (node.t === 'lit') return node.val.toString();
+  if (node.t === 'var') return node.inv ? node.name + "'" : node.name;
+  if (node.t === 'not') {
+    const inner = astToStr(node.arg);
+    // simple var: just add apostrophe
+    if (node.arg.t === 'var') return node.arg.inv ? node.arg.name + "''" : node.arg.name + "'";
+    if (node.arg.t === 'lit') return node.arg.val === 0 ? '1' : '0';
+    return '(' + inner + ")'";
+  }
+  if (node.t === 'and') return node.args.map(a => {
+    const s = astToStr(a);
+    return (a.t === 'or') ? '(' + s + ')' : s;
+  }).join('·');
+  if (node.t === 'or') return node.args.map(a => astToStr(a)).join(' + ');
+  return '?';
+}
+
+/* ── SIMPLIFIER ENGINE ── */
+// Returns {node, steps} where steps = [{expr, rule}]
+function boolSimplifyAST(ast, originalStr) {
+  const steps = [{ expr: originalStr, rule: 'Original expression' }];
+
+  function simplifyOnce(node) {
+    if (!node) return node;
+
+    // Recurse children first (bottom-up)
+    if (node.t === 'not') {
+      node = { t: 'not', arg: simplifyOnce(node.arg) };
+    } else if (node.t === 'and' || node.t === 'or') {
+      node = { ...node, args: node.args.map(simplifyOnce) };
+    }
+
+    // ── Double NOT: (A')' = A ──
+    if (node.t === 'not' && node.arg.t === 'not') {
+      steps.push({ expr: astToStr(node.arg.arg), rule: "Double Complement Law: (X')' = X" });
+      return node.arg.arg;
+    }
+
+    // ── NOT of literal ──
+    if (node.t === 'not' && node.arg.t === 'lit') {
+      const v = 1 - node.arg.val;
+      steps.push({ expr: v.toString(), rule: 'NOT of constant: ¬' + node.arg.val + ' = ' + v });
+      return { t: 'lit', val: v };
+    }
+
+    // ── De Morgan on AND: (A·B)' = A'+B' ──
+    if (node.t === 'not' && node.arg.t === 'and') {
+      const newNode = { t: 'or', args: node.arg.args.map(a => ({ t: 'not', arg: a })) };
+      steps.push({ expr: astToStr(newNode), rule: "De Morgan's Law: (A·B·...)' = A' + B' + ..." });
+      return simplifyOnce(newNode);
+    }
+
+    // ── De Morgan on OR: (A+B)' = A'·B' ──
+    if (node.t === 'not' && node.arg.t === 'or') {
+      const newNode = { t: 'and', args: node.arg.args.map(a => ({ t: 'not', arg: a })) };
+      steps.push({ expr: astToStr(newNode), rule: "De Morgan's Law: (A+B+...)' = A'·B'·..." });
+      return simplifyOnce(newNode);
+    }
+
+    // ── AND rules ──
+    if (node.t === 'and') {
+      let args = node.args;
+
+      // Null: X · 0 = 0
+      if (args.some(a => a.t === 'lit' && a.val === 0)) {
+        steps.push({ expr: '0', rule: 'Null Law: X · 0 = 0' });
+        return { t: 'lit', val: 0 };
+      }
+      // Identity: remove 1s
+      const before1 = args.length;
+      args = args.filter(a => !(a.t === 'lit' && a.val === 1));
+      if (args.length < before1) steps.push({ expr: astToStr({ t: 'and', args }), rule: 'Identity Law: X · 1 = X (removed 1s)' });
+      if (args.length === 0) return { t: 'lit', val: 1 };
+      if (args.length === 1) return args[0];
+
+      // Idempotent: A·A = A (deduplicate same terms)
+      const dedup = [];
+      for (const a of args) {
+        if (!dedup.some(d => astEqual(d, a))) dedup.push(a);
+      }
+      if (dedup.length < args.length) {
+        args = dedup;
+        steps.push({ expr: astToStr({ t: 'and', args }), rule: 'Idempotent Law: X·X = X (removed duplicates)' });
+        if (args.length === 1) return args[0];
+      }
+
+      // Complement: A · A' = 0
+      for (const a of args) {
+        if (args.some(b => isComplement(a, b))) {
+          steps.push({ expr: '0', rule: "Complement Law: X · X' = 0" });
+          return { t: 'lit', val: 0 };
+        }
+      }
+
+      // Commutative: sort for canonical order
+      args = [...args].sort((a, b) => astToStr(a).localeCompare(astToStr(b)));
+
+      return { t: 'and', args };
+    }
+
+    // ── OR rules ──
+    if (node.t === 'or') {
+      let args = node.args;
+
+      // Null: X + 1 = 1
+      if (args.some(a => a.t === 'lit' && a.val === 1)) {
+        steps.push({ expr: '1', rule: 'Null Law: X + 1 = 1' });
+        return { t: 'lit', val: 1 };
+      }
+      // Identity: remove 0s
+      const before0 = args.length;
+      args = args.filter(a => !(a.t === 'lit' && a.val === 0));
+      if (args.length < before0) steps.push({ expr: astToStr({ t: 'or', args }), rule: 'Identity Law: X + 0 = X (removed 0s)' });
+      if (args.length === 0) return { t: 'lit', val: 0 };
+      if (args.length === 1) return args[0];
+
+      // Idempotent: A+A = A
+      const dedup = [];
+      for (const a of args) {
+        if (!dedup.some(d => astEqual(d, a))) dedup.push(a);
+      }
+      if (dedup.length < args.length) {
+        args = dedup;
+        steps.push({ expr: astToStr({ t: 'or', args }), rule: 'Idempotent Law: X + X = X (removed duplicates)' });
+        if (args.length === 1) return args[0];
+      }
+
+      // Complement: A + A' = 1
+      for (const a of args) {
+        if (args.some(b => isComplement(a, b))) {
+          steps.push({ expr: '1', rule: "Complement Law: X + X' = 1" });
+          return { t: 'lit', val: 1 };
+        }
+      }
+
+      // Absorption: A + AB = A  (if A is in args and AB is also in args where A is a factor)
+      const absorbed = new Set();
+      for (let i = 0; i < args.length; i++) {
+        for (let j = 0; j < args.length; j++) {
+          if (i === j || absorbed.has(j)) continue;
+          // Check if args[j] is an AND-term that contains args[i] as a factor
+          if (andContains(args[j], args[i])) {
+            absorbed.add(j);
+            steps.push({ expr: astToStr({ t: 'or', args: args.filter((_,k) => !absorbed.has(k)) }), rule: 'Absorption Law: X + X·Y = X (absorbed redundant term)' });
+          }
+        }
+      }
+      if (absorbed.size > 0) {
+        args = args.filter((_, k) => !absorbed.has(k));
+        if (args.length === 1) return args[0];
+      }
+
+      // Absorption (AND form): A·(A+B) → handled by distributing in AND then simplifying
+      // We handle A + A'B = A + B here
+      for (let i = 0; i < args.length; i++) {
+        for (let j = 0; j < args.length; j++) {
+          if (i === j) continue;
+          // args[i] = X, args[j] = X'·Y  → result: X + Y
+          if (args[j].t === 'and') {
+            const andArgs = args[j].args;
+            const compIdx = andArgs.findIndex(a => isComplement(a, args[i]));
+            if (compIdx !== -1) {
+              const remaining = andArgs.filter((_, k) => k !== compIdx);
+              const newTerm = remaining.length === 1 ? remaining[0] : { t: 'and', args: remaining };
+              const newArgs = args.filter((_, k) => k !== j);
+              newArgs.splice(i, 1, args[i], newTerm);
+              steps.push({ expr: astToStr({ t: 'or', args: newArgs }), rule: "Consensus / Complement Absorption: X + X'·Y = X + Y" });
+              return simplifyOnce({ t: 'or', args: newArgs });
+            }
+          }
+        }
+      }
+
+      // Consensus Theorem: AB + A'C + BC = AB + A'C (BC is redundant)
+      for (let i = 0; i < args.length; i++) {
+        for (let j = 0; j < args.length; j++) {
+          if (i === j) continue;
+          if (args[i].t !== 'and' || args[j].t !== 'and') continue;
+          // find a variable that is complemented between args[i] and args[j]
+          for (const ai of args[i].args) {
+            const ajComp = args[j].args.find(a => isComplement(a, ai));
+            if (!ajComp) continue;
+            // remaining factors of i (excluding ai) and j (excluding ajComp)
+            const ri = args[i].args.filter(a => !astEqual(a, ai));
+            const rj = args[j].args.filter(a => !astEqual(a, ajComp));
+            // consensus term = ri AND rj factors — check if it exists in args
+            const consensusFactors = [...ri, ...rj];
+            for (let k = 0; k < args.length; k++) {
+              if (k === i || k === j) continue;
+              const candidate = args[k].t === 'and' ? args[k].args : [args[k]];
+              // Check if candidate is subsumed by consensusFactors (all consensus factors are in candidate or vice versa)
+              const isConsensus = consensusFactors.every(cf => candidate.some(c => astEqual(c, cf)));
+              if (isConsensus) {
+                const newArgs = args.filter((_, idx) => idx !== k);
+                steps.push({ expr: astToStr({ t: 'or', args: newArgs }), rule: 'Consensus Theorem: AB + A\'C + BC = AB + A\'C (redundant term removed)' });
+                return simplifyOnce({ t: 'or', args: newArgs });
+              }
+            }
+          }
+        }
+      }
+
+      // Commutative: sort OR args canonically so A+B = B+A
+      args = [...args].sort((a, b) => astToStr(a).localeCompare(astToStr(b)));
+
+      return { t: 'or', args };
+    }
+
+    return node;
+  }
+
+  // Iterate until stable
+  let current = ast;
+  for (let iter = 0; iter < 20; iter++) {
+    const prev = astToStr(current);
+    current = simplifyOnce(current);
+    const next = astToStr(current);
+    if (next === prev) break;
+    // Only record a step if not already recorded at this expression
+    if (steps.length === 0 || steps[steps.length - 1].expr !== next) {
+      steps.push({ expr: next, rule: '(continuing simplification...)' });
+    }
+  }
+
+  return { node: current, steps };
+}
+
+/* ── HELPER: structural equality ── */
+function astEqual(a, b) {
+  if (a.t !== b.t) return false;
+  if (a.t === 'lit') return a.val === b.val;
+  if (a.t === 'var') return a.name === b.name && a.inv === b.inv;
+  if (a.t === 'not') return astEqual(a.arg, b.arg);
+  if (a.t === 'and' || a.t === 'or') {
+    if (a.args.length !== b.args.length) return false;
+    return a.args.every((ai, i) => astEqual(ai, b.args[i]));
+  }
+  return false;
+}
+
+/* ── HELPER: is B the complement of A? ── */
+function isComplement(a, b) {
+  // A and A' — one is NOT of the other
+  if (a.t === 'var' && b.t === 'not' && b.arg.t === 'var' && a.name === b.arg.name) return true;
+  if (b.t === 'var' && a.t === 'not' && a.arg.t === 'var' && b.name === a.arg.name) return true;
+  // A' and A'' = A
+  if (a.t === 'not' && b.t === 'not') return astEqual(a.arg, b.arg) && false; // both NOT of same → not complement
+  return false;
+}
+
+/* ── HELPER: does AND-node contain factor X? ── */
+function andContains(andNode, factor) {
+  if (astEqual(andNode, factor)) return false; // same term, not strictly "contains"
+  const factors = andNode.t === 'and' ? andNode.args : [andNode];
+  return factors.some(f => astEqual(f, factor));
+}
+
+/* ── MAIN SIMPLIFY FUNCTION (called by button) ── */
+function boolSimplify() {
+  const rawExpr = document.getElementById('bool-input').value.trim();
+  const card = document.getElementById('bool-output-card');
+  card.style.display = 'block';
+
+  if (!rawExpr) {
+    document.getElementById('bool-steps').innerHTML = '<div class="warn-box"><h4>Empty Input</h4>Please enter a Boolean expression.</div>';
+    return;
+  }
+
+  let tokens, ast;
+  try {
+    // Normalise input: uppercase, handle common syntax variants
+    const norm = rawExpr.toUpperCase()
+      .replace(/\bNOT\b/g, '~')
+      .replace(/\bAND\b/g, '.')
+      .replace(/\bOR\b/g, '+');
+    tokens = boolTokenise(norm);
+    ast = boolParse(tokens);
+  } catch (e) {
+    document.getElementById('bool-steps').innerHTML = `<div class="warn-box"><h4>Parse Error</h4>Could not parse expression. Check syntax. (${e.message})</div>`;
+    return;
+  }
+
+  const { node: simplified, steps } = boolSimplifyAST(ast, rawExpr.toUpperCase());
+  const finalExpr = astToStr(simplified);
+
+  // Deduplicate consecutive identical steps
+  const cleanSteps = [steps[0]];
+  for (let i = 1; i < steps.length; i++) {
+    if (steps[i].expr !== cleanSteps[cleanSteps.length - 1].expr) cleanSteps.push(steps[i]);
+  }
+  // Fix final step label
+  if (cleanSteps.length > 1) {
+    cleanSteps[cleanSteps.length - 1].rule += ' ✓ SIMPLIFIED';
+  } else {
+    cleanSteps[0].rule = 'Expression is already in simplest form ✓';
+  }
+
+  let html = '<ul class="steps">';
+  cleanSteps.forEach((step, i) => {
+    html += `<li class="step">
+      <span class="step-num">${i + 1}</span>
+      <span class="step-text">
+        <strong style="font-family:var(--mono);color:var(--accent)">${step.expr}</strong><br/>
+        <span style="color:var(--text2)">${step.rule}</span>
+      </span>
+    </li>`;
+  });
+  html += '</ul>';
+  html += `<div class="result-box" style="margin-top:1rem">
+    <div class="result-label">Simplified Result</div>
+    <div class="result-value">${finalExpr}</div>
+  </div>`;
+  document.getElementById('bool-steps').innerHTML = html;
+}
+
+/* ══════════ 5. K-MAP SOLVER ══════════ */
+let kmapVars = 2;
+let kmapCells = [];
+
+// Gray code orders for K-map axes
+const gray2 = ['0','1'];
+const gray4 = ['00','01','11','10'];
+
+function initKmap() {
+  setKmapVars(2);
+  document.getElementById('kmap-explanation').innerHTML = `
+    <div class="info-box">
+      <h4>How to use the K-Map</h4>
+      Click cells to toggle between 0 and 1. Cells with value <strong style="color:var(--green)">1</strong> are minterms. Press Solve to get the minimized SOP expression. The K-map uses <strong>Gray code ordering</strong> so adjacent cells differ by exactly one bit — ensuring that grouped terms can be simplified.
+    </div>`;
+}
+
+function setKmapVars(n) {
+  kmapVars = n;
+  const total = Math.pow(2, n);
+  kmapCells = new Array(total).fill(0);
+  document.querySelectorAll('#page-kmap .btn').forEach(b => {
+    b.className = b.textContent.includes(n) ? 'btn btn-sm btn-primary' : 'btn btn-sm btn-secondary';
+  });
+  renderKmap();
+  document.getElementById('kmap-result').innerHTML = '<p style="color:var(--text3);font-size:0.85rem">Click cells and press Solve.</p>';
+}
+
+function renderKmap() {
+  let html = '';
+  if (kmapVars === 2) {
+    html = `<table class="kmap-table">
+      <tr><th>A\\ B</th><th>0</th><th>1</th></tr>
+      <tr><th>0</th>${renderKCell(0,0)/*AB=00*/}${renderKCell(1,1)/*AB=01*/}</tr>
+      <tr><th>1</th>${renderKCell(2,2)/*AB=10*/}${renderKCell(3,3)/*AB=11*/}</tr>
+    </table>`;
+  } else if (kmapVars === 3) {
+    html = `<table class="kmap-table">
+      <tr><th>AB\\ C</th><th>0</th><th>1</th></tr>
+      ${['00','01','11','10'].map((ab,ri) => {
+        return `<tr><th>${ab}</th>${[0,1].map((c,ci)=>{
+          const idx = parseInt(ab+c,2);
+          return renderKCell(ri*2+ci,idx);
+        }).join('')}</tr>`;
+      }).join('')}
+    </table>`;
+  } else {
+    html = `<table class="kmap-table">
+      <tr><th>AB\\CD</th><th>00</th><th>01</th><th>11</th><th>10</th></tr>
+      ${['00','01','11','10'].map((ab,ri) => {
+        return `<tr><th>${ab}</th>${['00','01','11','10'].map((cd,ci)=>{
+          const idx = parseInt(ab+cd,2);
+          return renderKCell(ri*4+ci,idx);
+        }).join('')}</tr>`;
+      }).join('')}
+    </table>`;
+  }
+  document.getElementById('kmap-grid').innerHTML = html;
+}
+
+function renderKCell(cellId, minterIdx) {
+  const val = kmapCells[minterIdx];
+  return `<td class="kmap-cell ${val?'val-1':''}" onclick="toggleKCell(${minterIdx})">${val}</td>`;
+}
+
+function toggleKCell(idx) {
+  kmapCells[idx] ^= 1;
+  renderKmap();
+}
+
+function kmapClear() {
+  kmapCells = new Array(Math.pow(2, kmapVars)).fill(0);
+  renderKmap();
+  document.getElementById('kmap-result').innerHTML = '<p style="color:var(--text3);font-size:0.85rem">Cleared.</p>';
+}
+
+function kmapSolve() {
+  /* ══════════════════════════════════════════════════════════
+     K-MAP SOLVER — Full Quine-McCluskey-style grouping
+     Supports 2, 3, and 4 variable K-maps.
+
+     ALGORITHM:
+     1. Find ALL prime implicants (PIs) — largest possible groups
+        of 1s whose size is a power of 2 (1, 2, 4, 8) and where
+        every pair of cells in the group differs by exactly 1 bit
+        (i.e. they are K-map adjacent, including wrap-around).
+     2. Select essential PIs — groups that cover at least one
+        minterm not covered by any other group.
+     3. Greedily cover any remaining minterms with the fewest,
+        largest groups possible.
+     4. Convert each selected group to a Boolean product term by
+        checking which variables are constant across all cells
+        in the group (those are kept; varying variables are dropped).
+
+     ADJACENCY: K-map adjacency = minterms differ by exactly 1 bit
+     (Hamming distance 1). This is identical to XOR giving a power
+     of 2. Wrap-around (e.g. cell 0 adjacent to cell 1, 2, 4, 8
+     in 4-var) is handled by checking all pairs in a candidate
+     group for pairwise adjacency via the group's coverage mask.
+
+     GROUP VALIDITY: A set of 2^k minterms is a valid K-map group
+     if and only if the minterms form a "cube" in n-dimensional
+     binary space — i.e. there exist exactly k "free" bit positions
+     (varying) and the remaining (n-k) positions are constant.
+     Check: XOR all minterms → result must be of the form 2^k - 1
+     (all varying bits set) AND the number of minterms == 2^k.
+  ══════════════════════════════════════════════════════════ */
+
+  const ones = kmapCells.map((v, i) => v ? i : -1).filter(i => i >= 0);
+  const n = kmapVars;
+  const total = Math.pow(2, n);
+  const varNames = ['A', 'B', 'C', 'D'].slice(0, n);
+
+  // ── Edge cases ──
+  if (ones.length === 0) {
+    document.getElementById('kmap-result').innerHTML =
+      `<div class="result-box"><div class="result-label">Result</div><div class="result-value">F = 0</div></div>
+       <p style="color:var(--text2);font-size:0.85rem;margin-top:8px">No minterms selected. Function is identically <strong>0</strong>.</p>`;
+    return;
+  }
+  if (ones.length === total) {
+    document.getElementById('kmap-result').innerHTML =
+      `<div class="result-box"><div class="result-label">Result</div><div class="result-value">F = 1</div></div>
+       <p style="color:var(--text2);font-size:0.85rem;margin-top:8px">All minterms are 1. Function is identically <strong>1</strong>.</p>`;
+    return;
+  }
+
+  /* ── Step 1: Generate ALL valid groups (prime implicants) ──
+     Try all subsets of minterms with sizes 8, 4, 2, 1.
+     A group is valid if:
+       a) size is a power of 2
+       b) all members are 1-cells
+       c) the group forms a valid n-dimensional cube:
+          XOR of all members == (size - 1) in terms of bit coverage
+          AND every pair of members has Hamming distance = 1 within the cube
+     Efficient check: for a group of size 2^k, XOR all pairwise:
+       The "care mask" = bits that ARE constant = ~(OR of pairwise XORs)
+       The group is valid if: (number of free bits == k) AND
+       (all 2^k combinations of free bits appear in the group)
+  */
+  function isValidGroup(group) {
+    const sz = group.length;
+    if (sz === 0 || (sz & (sz - 1)) !== 0) return false; // must be power of 2
+    // Compute the "vary mask" = union of all XOR differences
+    let varyMask = 0;
+    for (let i = 0; i < sz; i++)
+      for (let j = i + 1; j < sz; j++)
+        varyMask |= (group[i] ^ group[j]);
+    // Count bits in varyMask — must equal log2(sz)
+    const freeBits = countBits(varyMask);
+    if (Math.pow(2, freeBits) !== sz) return false;
+    // All 2^freeBits combinations of the free bits (anchored to group[0]) must be present
+    const base = group[0] & ~varyMask; // constant part
+    const expected = new Set();
+    for (let combo = 0; combo < sz; combo++) {
+      // spread bits of combo into varyMask positions
+      let val = base;
+      let c = combo, m = varyMask;
+      while (m) {
+        const lsb = m & (-m);
+        if (c & 1) val |= lsb;
+        c >>= 1; m &= m - 1;
+      }
+      expected.add(val);
+    }
+    return group.every(g => expected.has(g));
+  }
+
+  function countBits(x) {
+    let c = 0; while (x) { c += x & 1; x >>>= 1; } return c;
+  }
+
+  // Generate all valid groups from the set of 1-cells
+  const onesSet = new Set(ones);
+  const allGroups = []; // each entry: {minterms: Set, size, varyMask, constMask, constVal}
+
+  function analyseGroup(minterms) {
+    const arr = [...minterms];
+    let varyMask = 0;
+    for (let i = 0; i < arr.length; i++)
+      for (let j = i + 1; j < arr.length; j++)
+        varyMask |= (arr[i] ^ arr[j]);
+    const constMask = ((1 << n) - 1) & ~varyMask;
+    const constVal = arr[0] & constMask;
+    return { minterms, size: arr.length, varyMask, constMask, constVal };
+  }
+
+  // For n≤4, enumerate all possible group sizes (8,4,2,1) and all subsets
+  // To keep it tractable, we generate groups anchored on each minterm
+  const seen = new Set(); // deduplicate groups by their sorted minterm list
+
+  for (let groupSize = Math.min(total / 2, 8); groupSize >= 1; groupSize /= 2) {
+    if (groupSize > total) continue;
+    const k = Math.log2(groupSize); // free bits
+
+    // Generate all masks with exactly k bits set within n bits
+    for (let vMask = 0; vMask < (1 << n); vMask++) {
+      if (countBits(vMask) !== k) continue;
+      const cMask = ((1 << n) - 1) & ~vMask;
+      // For each combination of constant bits
+      for (let cVal = 0; cVal < (1 << n); cVal++) {
+        if ((cVal & cMask) !== cVal) continue; // cVal must only use cMask bits
+        // Build the group
+        const group = [];
+        for (let combo = 0; combo < groupSize; combo++) {
+          let val = cVal;
+          let c = combo, m = vMask;
+          while (m) {
+            const lsb = m & (-m);
+            if (c & 1) val |= lsb;
+            c >>= 1; m &= m - 1;
+          }
+          group.push(val);
+        }
+        // All members must be 1-cells
+        if (!group.every(g => onesSet.has(g))) continue;
+        const key = [...group].sort((a, b) => a - b).join(',');
+        if (seen.has(key)) continue;
+        seen.add(key);
+        allGroups.push(analyseGroup(new Set(group)));
+      }
+    }
+  }
+
+  // Sort groups largest-first (prefer bigger groups = more simplification)
+  allGroups.sort((a, b) => b.size - a.size);
+
+  /* ── Step 2: Find essential prime implicants ──
+     A PI is "essential" if it's the ONLY group covering at least one minterm.
+     We use a greedy essential PI cover algorithm:
+       1. Mark all essential PIs.
+       2. Cover their minterms.
+       3. For remaining uncovered minterms, pick the largest group that covers the most.
+  */
+  // For each minterm, which groups cover it?
+  const coverageMap = new Map(); // minterm → [groupIndex...]
+  ones.forEach(m => coverageMap.set(m, []));
+  allGroups.forEach((g, gi) => {
+    g.minterms.forEach(m => {
+      if (coverageMap.has(m)) coverageMap.get(m).push(gi);
+    });
+  });
+
+  const selectedGroups = new Set();
+  const covered = new Set();
+
+  // Essential PIs: minterms covered by exactly one group
+  ones.forEach(m => {
+    const coverers = coverageMap.get(m);
+    if (coverers.length === 1) {
+      const gi = coverers[0];
+      if (!selectedGroups.has(gi)) {
+        selectedGroups.add(gi);
+        allGroups[gi].minterms.forEach(mm => covered.add(mm));
+      }
+    }
+  });
+
+  // Greedy cover for remaining minterms
+  const uncovered = ones.filter(m => !covered.has(m));
+  uncovered.sort((a, b) => a - b);
+  for (const m of uncovered) {
+    if (covered.has(m)) continue;
+    // Pick the largest group that covers m and the most uncovered minterms
+    const candidates = coverageMap.get(m).sort((ai, bi) => allGroups[bi].size - allGroups[ai].size);
+    if (candidates.length > 0) {
+      const best = candidates[0];
+      selectedGroups.add(best);
+      allGroups[best].minterms.forEach(mm => covered.add(mm));
+    }
+  }
+
+  /* ── Step 3: Convert selected groups → Boolean terms ──
+     For each group, variables whose bit position is in constMask are kept.
+     If the corresponding bit of constVal is 1 → uncomplemented (e.g. A)
+     If 0 → complemented (e.g. A')
+     Variables whose bit position is in varyMask are dropped (they don't appear).
+  */
+  function groupToTerm(g) {
+    if (g.size === total) return '1'; // covers everything
+    let term = '';
+    for (let bit = n - 1; bit >= 0; bit--) {
+      const bitPos = 1 << bit;
+      const varIdx = n - 1 - bit; // A is MSB
+      if (g.constMask & bitPos) {
+        // This variable is constant in this group
+        term += (g.constVal & bitPos) ? varNames[varIdx] : varNames[varIdx] + "'";
+      }
+      // If in varyMask, skip — variable is eliminated
+    }
+    return term || '1';
+  }
+
+  const terms = [...selectedGroups].map(gi => groupToTerm(allGroups[gi]));
+  // Deduplicate and sort for canonical display
+  const uniqueTerms = [...new Set(terms)].sort();
+  const result = uniqueTerms.join(' + ') || '0';
+
+  /* ── Step 4: Build explanation ── */
+  const groupDescriptions = [...selectedGroups].map(gi => {
+    const g = allGroups[gi];
+    const mList = [...g.minterms].sort((a, b) => a - b).join(', ');
+    const term = groupToTerm(g);
+    const groupType = g.size === 1 ? 'Single cell' : g.size === 2 ? 'Pair (2 cells)' : g.size === 4 ? 'Quad (4 cells)' : 'Octet (8 cells)';
+    return `m(${mList}) → <strong>${groupType}</strong> → term: <code>${term}</code>`;
+  });
+
+  document.getElementById('kmap-result').innerHTML = `
+    <div class="result-box">
+      <div class="result-label">Minimized SOP Expression</div>
+      <div class="result-value" style="font-size:1.1rem">F = ${result}</div>
+    </div>
+    <ul class="steps" style="margin-top:1rem">
+      <li class="step"><span class="step-num">1</span><span class="step-text">
+        Minterms (1-cells): <code>m(${ones.sort((a,b)=>a-b).join(', ')})</code>
+      </span></li>
+      <li class="step"><span class="step-num">2</span><span class="step-text">
+        Prime implicant groups formed:<br/>${groupDescriptions.join('<br/>')}
+      </span></li>
+      <li class="step"><span class="step-num">3</span><span class="step-text">
+        Each group eliminates variables that <em>vary</em> within the group — only constant variables appear in the term.
+      </span></li>
+      <li class="step"><span class="step-num">4</span><span class="step-text">
+        Minimized SOP: <strong style="color:var(--accent)">F = ${result}</strong>
+      </span></li>
+    </ul>`;
+}
+
+/* ══════════ 6. ADDER / SUBTRACTOR ══════════ */
+function setAdderMode(mode) {
+  document.querySelectorAll('.adder-section').forEach(s => s.style.display='none');
+  document.getElementById('adder-'+mode).style.display='block';
+  document.querySelectorAll('#page-adder .card:first-child .btn').forEach(b => {
+    b.className = b.onclick.toString().includes(mode) ? 'btn btn-sm btn-primary' : 'btn btn-sm btn-secondary';
+  });
+}
+
+function calcHalfAdder() {
+  const A = parseInt(document.getElementById('ha-a').value);
+  const B = parseInt(document.getElementById('ha-b').value);
+  const S = A ^ B; // XOR
+  const C = A & B; // AND
+  document.getElementById('ha-result').innerHTML = `
+    <div style="display:flex;gap:8px;margin-bottom:8px">
+      <div class="result-box" style="flex:1"><div class="result-label">Sum (S)</div><div class="result-value big" style="color:${S?'var(--green)':'var(--red)'}">${S}</div></div>
+      <div class="result-box" style="flex:1"><div class="result-label">Carry (C)</div><div class="result-value big" style="color:${C?'var(--green)':'var(--red)'}">${C}</div></div>
+    </div>
+    <ul class="steps">
+      <li class="step"><span class="step-num">1</span><span class="step-text">Inputs: A = <code>${A}</code>, B = <code>${B}</code></span></li>
+      <li class="step"><span class="step-num">2</span><span class="step-text">Sum S = A XOR B = ${A} ⊕ ${B} = <strong>${S}</strong></span></li>
+      <li class="step"><span class="step-num">3</span><span class="step-text">Carry C = A AND B = ${A} · ${B} = <strong>${C}</strong></span></li>
+      <li class="step"><span class="step-num">4</span><span class="step-text">Result: ${A} + ${B} = ${C}${S} (binary) = ${A+B} (decimal)</span></li>
+    </ul>`;
+}
+
+function calcFullAdder() {
+  const A = parseInt(document.getElementById('fa-a').value);
+  const B = parseInt(document.getElementById('fa-b').value);
+  const Cin = parseInt(document.getElementById('fa-c').value);
+  const S = A ^ B ^ Cin;
+  const Cout = (A&B) | (B&Cin) | (A&Cin);
+  document.getElementById('fa-result').innerHTML = `
+    <div style="display:flex;gap:8px;margin-bottom:8px">
+      <div class="result-box" style="flex:1"><div class="result-label">Sum (S)</div><div class="result-value big" style="color:${S?'var(--green)':'var(--red)'}">${S}</div></div>
+      <div class="result-box" style="flex:1"><div class="result-label">Carry Out</div><div class="result-value big" style="color:${Cout?'var(--green)':'var(--red)'}">${Cout}</div></div>
+    </div>
+    <ul class="steps">
+      <li class="step"><span class="step-num">1</span><span class="step-text">Inputs: A=${A}, B=${B}, Cin=${Cin}</span></li>
+      <li class="step"><span class="step-num">2</span><span class="step-text">Sum = A XOR B XOR Cin = ${A}⊕${B}⊕${Cin} = <strong>${S}</strong></span></li>
+      <li class="step"><span class="step-num">3</span><span class="step-text">Carry Out = (A·B)+(B·Cin)+(A·Cin) = (${A*B})+(${B*Cin})+(${A*Cin}) = <strong>${Cout}</strong></span></li>
+      <li class="step"><span class="step-num">4</span><span class="step-text">Total: ${A}+${B}+${Cin}(carry) = ${Cout}${S} = ${A+B+Cin} decimal</span></li>
+    </ul>`;
+}
+
+function calcRipple() {
+  const rawA = document.getElementById('rca-a').value || '0000';
+  const rawB = document.getElementById('rca-b').value || '0000';
+  if (!/^[01]{1,4}$/.test(rawA)||!/^[01]{1,4}$/.test(rawB)) return;
+  const A = rawA.padStart(4,'0').slice(-4);
+  const B = rawB.padStart(4,'0').slice(-4);
+  const aVal = parseInt(A,2), bVal = parseInt(B,2);
+  const sum = aVal + bVal;
+  const binSum = sum.toString(2).padStart(5,'0');
+  const carry = sum > 15 ? 1 : 0;
+
+  let stepsHTML = '<ul class="steps">';
+  let cin = 0;
+  for (let i=3;i>=0;i--) {
+    const a = parseInt(A[i]), b = parseInt(B[i]);
+    const s = a^b^cin, cout = (a&b)|(b&cin)|(a&cin);
+    stepsHTML += `<li class="step"><span class="step-num">Bit ${3-i}</span><span class="step-text">A=${a}, B=${b}, Cin=${cin} → Sum=<strong>${s}</strong>, Cout=<strong>${cout}</strong></span></li>`;
+    cin = cout;
+  }
+  stepsHTML += `<li class="step"><span class="step-num">Final</span><span class="step-text">${A} + ${B} = <strong>${binSum}</strong> (binary) = <strong>${sum}</strong> (decimal)${carry?' — CARRY OVERFLOW!':''}</span></li>`;
+  stepsHTML += '</ul>';
+
+  document.getElementById('rca-result').innerHTML = `
+    <div class="result-box" style="margin-bottom:8px">
+      <div class="result-label">Sum (5-bit with carry)</div>
+      <div class="result-value">${binSum} = ${sum} decimal</div>
+    </div>
+    ${stepsHTML}`;
+}
+
+function calcSub() {
+  const A = parseInt(document.getElementById('sub-a').value)||0;
+  const B = parseInt(document.getElementById('sub-b').value)||0;
+  const result = A - B;
+  const bits = 8;
+  const aBin = (A&0xFF).toString(2).padStart(bits,'0');
+  const bBin = (B&0xFF).toString(2).padStart(bits,'0');
+  const bOnes = bBin.split('').map(b=>b==='0'?'1':'0').join('');
+  let carry=1, bTwos='';
+  for(let i=bOnes.length-1;i>=0;i--){const s=parseInt(bOnes[i])+carry;bTwos=(s%2)+bTwos;carry=Math.floor(s/2);}
+  const resultBin = ((result+256)&0xFF).toString(2).padStart(bits,'0');
+  document.getElementById('sub-result').innerHTML=`
+    <ul class="steps">
+      <li class="step"><span class="step-num">1</span><span class="step-text">A = ${A} → <code>${aBin}</code></span></li>
+      <li class="step"><span class="step-num">2</span><span class="step-text">B = ${B} → <code>${bBin}</code></span></li>
+      <li class="step"><span class="step-num">3</span><span class="step-text">1's complement of B: <code>${bOnes}</code></span></li>
+      <li class="step"><span class="step-num">4</span><span class="step-text">2's complement of B: <code>${bTwos}</code></span></li>
+      <li class="step"><span class="step-num">5</span><span class="step-text">A + 2's(B) = <code>${aBin}</code> + <code>${bTwos}</code> = <code>${resultBin}</code> = <strong>${result}</strong></span></li>
+    </ul>
+    <div class="result-box" style="margin-top:8px">
+      <div class="result-label">${A} − ${B}</div>
+      <div class="result-value">${result} (decimal) = ${resultBin} (binary)</div>
+    </div>`;
+}
+
+/* ══════════ 7. MUX / DEMUX ══════════ */
+let muxMode = 'mux';
+
+function setMuxMode(m) {
+  muxMode = m;
+  document.getElementById('mux-section').style.display = m==='mux'?'block':'none';
+  document.getElementById('demux-section').style.display = m==='demux'?'block':'none';
+  document.querySelectorAll('#page-mux .card:first-child .btn').forEach(b => {
+    b.className = b.onclick.toString().includes(m) ? 'btn btn-sm btn-primary' : 'btn btn-sm btn-secondary';
+  });
+  if (m==='mux') buildMux(); else buildDemux();
+}
+
+function buildMux() {
+  const size = parseInt(document.getElementById('mux-size').value);
+  const selBits = Math.log2(size);
+  let inputsHTML = '';
+  for (let i=0;i<size;i++) {
+    inputsHTML += `<div class="toggle-input" onclick="muxToggleInput(${i})">
+      <span class="toggle-label">I${i}</span>
+      <div class="toggle-value off" id="mux-i${i}">0</div>
+    </div>`;
+  }
+  document.getElementById('mux-inputs').innerHTML = inputsHTML;
+
+  let selHTML = '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">';
+  for (let i=0;i<selBits;i++) {
+    selHTML += `<div style="flex:1">
+      <label>Select S${i}</label>
+      <select id="mux-s${i}" onchange="calcMux()">
+        <option>0</option><option>1</option>
+      </select>
+    </div>`;
+  }
+  selHTML += '</div>';
+  document.getElementById('mux-selects').innerHTML = selHTML;
+  calcMux();
+}
+
+window.muxInputs = {};
+function muxToggleInput(i) {
+  muxInputs['i'+i] = (muxInputs['i'+i]||0) ^ 1;
+  const el = document.getElementById('mux-i'+i);
+  el.textContent = muxInputs['i'+i];
+  el.className = 'toggle-value ' + (muxInputs['i'+i] ? 'on' : 'off');
+  calcMux();
+}
+
+function calcMux() {
+  const size = parseInt(document.getElementById('mux-size').value);
+  const selBits = Math.log2(size);
+  let selVal = 0;
+  for (let i=selBits-1;i>=0;i--) {
+    const s = document.getElementById('mux-s'+i);
+    if (s) selVal = (selVal<<1) | parseInt(s.value);
+  }
+  const output = muxInputs['i'+selVal] || 0;
+  document.getElementById('mux-result').innerHTML = `
+    <div class="result-box">
+      <div class="result-label">MUX Output Y</div>
+      <div class="result-value big" style="color:${output?'var(--green)':'var(--red)'}">${output}</div>
+    </div>
+    <p style="color:var(--text2);font-size:0.85rem;margin-top:8px">Select lines = ${selVal.toString(2).padStart(selBits,'0')} → routing input <strong>I${selVal}</strong></p>`;
+  document.getElementById('mux-steps').innerHTML = `
+    <ul class="steps">
+      <li class="step"><span class="step-num">1</span><span class="step-text">${size}:1 MUX has ${selBits} select line(s): S = <code>${selVal.toString(2).padStart(selBits,'0')}</code></span></li>
+      <li class="step"><span class="step-num">2</span><span class="step-text">Binary value of select = <strong>${selVal}</strong> → connects input I${selVal} to output</span></li>
+      <li class="step"><span class="step-num">3</span><span class="step-text">I${selVal} = <strong>${muxInputs['i'+selVal]||0}</strong> → Output Y = <strong>${output}</strong></span></li>
+    </ul>`;
+}
+
+function buildDemux() {
+  const size = parseInt(document.getElementById('demux-size').value);
+  const selBits = Math.log2(size);
+  let selHTML = '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">';
+  for (let i=0;i<selBits;i++) {
+    selHTML += `<div style="flex:1"><label>Select S${i}</label><select id="demux-s${i}"><option>0</option><option>1</option></select></div>`;
+  }
+  selHTML += '</div>';
+  document.getElementById('demux-selects').innerHTML = selHTML;
+}
+
+function calcDemux() {
+  const size = parseInt(document.getElementById('demux-size').value);
+  const selBits = Math.log2(size);
+  const input = parseInt(document.getElementById('demux-input').value);
+  let selVal = 0;
+  for (let i=selBits-1;i>=0;i--) {
+    const s = document.getElementById('demux-s'+i);
+    if (s) selVal = (selVal<<1) | parseInt(s.value);
+  }
+  let outputsHTML = '<div style="display:flex;flex-direction:column;gap:6px">';
+  for (let i=0;i<size;i++) {
+    const out = i===selVal ? input : 0;
+    outputsHTML += `<div class="toggle-input">
+      <span class="toggle-label">Y${i}${i===selVal?' ← selected':''}</span>
+      <div class="toggle-value ${out?'on':'off'}">${out}</div>
+    </div>`;
+  }
+  outputsHTML += '</div>';
+  document.getElementById('demux-result').innerHTML = outputsHTML;
+}
+
+/* ══════════ 8. FLIP-FLOP SIMULATOR ══════════ */
+let ffType = 'SR';
+
+const ffData = {
+  SR: {
+    inputs: ['S','R'],
+    fn: (S, R, Q) => {
+      if (S===0&&R===0) return {next:Q, cond:'No change — both inputs 0, state held'};
+      if (S===0&&R===1) return {next:0, cond:'RESET — R=1 forces Q to 0'};
+      if (S===1&&R===0) return {next:1, cond:'SET — S=1 forces Q to 1'};
+      return {next:'X', cond:'INVALID — S=R=1 is forbidden (indeterminate state)'};
+    },
+    table: [['0','0','Q','No change'],['0','1','0','Reset'],['1','0','1','Set'],['1','1','X','Invalid']],
+    info: 'The SR (Set-Reset) flip-flop is the most basic bistable element. S=1 sets Q to 1 (stores 1). R=1 resets Q to 0 (stores 0). The forbidden state S=R=1 causes a race condition — the output becomes unpredictable when both go low simultaneously.'
+  },
+  JK: {
+    inputs: ['J','K'],
+    fn: (J, K, Q) => {
+      if (J===0&&K===0) return {next:Q, cond:'No change — J=K=0 holds state'};
+      if (J===0&&K===1) return {next:0, cond:'RESET — K=1 clears the flip-flop'};
+      if (J===1&&K===0) return {next:1, cond:'SET — J=1 sets the flip-flop'};
+      return {next:Q^1, cond:`TOGGLE — J=K=1 complements Q (${Q}→${Q^1})`};
+    },
+    table: [['0','0','Q','No change'],['0','1','0','Reset'],['1','0','1','Set'],['1','1','Q\'','Toggle']],
+    info: "The JK flip-flop fixes the SR's forbidden state. When J=K=1, the output TOGGLES (complements). This makes it the most versatile flip-flop. JK flip-flops are the foundation of synchronous counters and sequential logic."
+  },
+  D: {
+    inputs: ['D'],
+    fn: (D, _K, Q) => ({next:D, cond:`DATA follows D — Q⁺ = ${D}`}),
+    table: [['0','0','Reset'],['1','1','Set']],
+    info: 'The D (Data/Delay) flip-flop captures the value on the D input at the clock edge and holds it until the next clock pulse. It eliminates the forbidden state entirely. D flip-flops are the building blocks of registers, shift registers, and memory cells in CPUs.'
+  },
+  T: {
+    inputs: ['T'],
+    fn: (T, _K, Q) => T===0 ? {next:Q, cond:'No change — T=0 holds state'} : {next:Q^1, cond:`TOGGLE — T=1 complements Q (${Q}→${Q^1})`},
+    table: [['0','Q','No change'],['1','Q\'','Toggle']],
+    info: 'The T (Toggle) flip-flop toggles its output on every clock edge when T=1. When T=0, state is held. T flip-flops are directly derived from JK with J=K=T. They are the natural building blocks of binary counters — connecting the output of each to T of the next creates a divide-by-2 chain.'
+  }
+};
+
+function initFF() {
+  selectFF('SR');
+}
+
+function selectFF(type) {
+  ffType = type;
+  document.querySelectorAll('#page-flipflop .card:first-child .btn').forEach(b => {
+    b.className = b.onclick.toString().includes("'"+type+"'") ? 'btn btn-sm btn-primary' : 'btn btn-sm btn-secondary';
+  });
+  const info = ffData[type];
+  let inputsHTML = '';
+  info.inputs.forEach(inp => {
+    inputsHTML += `<div style="margin-bottom:8px"><label>${inp} input</label>
+      <select id="ff-inp-${inp}">
+        <option value="0">0</option>
+        <option value="1">1</option>
+      </select></div>`;
+  });
+  document.getElementById('ff-inputs').innerHTML = inputsHTML;
+  document.getElementById('ff-curr-q').textContent = document.getElementById('ff-Q').value || '0';
+  document.getElementById('ff-next-q').textContent = '?';
+  document.getElementById('ff-reason').textContent = '';
+  renderFFTable();
+  document.getElementById('ff-explanation').innerHTML = `<div class="info-box"><h4>${type} Flip-Flop</h4>${info.info}</div>`;
+}
+
+function clockFF() {
+  const type = ffType;
+  const info = ffData[type];
+  const Q = parseInt(document.getElementById('ff-Q').value);
+  const inp1 = parseInt((document.getElementById('ff-inp-'+info.inputs[0]))||document.getElementById('ff-inp-J'));
+  const inp1El = document.getElementById('ff-inp-'+info.inputs[0]);
+  const inp2El = info.inputs[1] ? document.getElementById('ff-inp-'+info.inputs[1]) : null;
+  const v1 = inp1El ? parseInt(inp1El.value) : 0;
+  const v2 = inp2El ? parseInt(inp2El.value) : 0;
+
+  const result = info.fn(v1, v2, Q);
+  const nextQ = result.next === 'X' ? 'X' : parseInt(result.next);
+
+  const currEl = document.getElementById('ff-curr-q');
+  const nextEl = document.getElementById('ff-next-q');
+  currEl.textContent = Q;
+  currEl.className = 'ff-state-value ' + (Q ? 'one' : 'zero');
+  nextEl.textContent = nextQ;
+  nextEl.className = 'ff-state-value ' + (nextQ===1?'one':nextQ===0?'zero':'');
+  document.getElementById('ff-reason').textContent = result.cond;
+
+  if (nextQ !== 'X') document.getElementById('ff-Q').value = nextQ;
+}
+
+function renderFFTable() {
+  const type = ffType;
+  const info = ffData[type];
+  let html = '<table class="truth-table"><tr>';
+  if (type==='D') html += '<th>D</th><th>Q⁺</th><th>Condition</th>';
+  else if (type==='T') html += '<th>T</th><th>Q⁺</th><th>Condition</th>';
+  else html += `<th>${info.inputs[0]}</th><th>${info.inputs[1]}</th><th>Q⁺</th><th>Condition</th>`;
+  html += '</tr>';
+  info.table.forEach(row => {
+    html += '<tr>' + row.map((cell,i) => {
+      const cls = cell==='1'||cell==="Q'"?'hi':cell==='0'?'lo':'';
+      return `<td class="${cls}">${cell}</td>`;
+    }).join('') + '</tr>';
+  });
+  html += '</table>';
+  document.getElementById('ff-table').innerHTML = html;
+}
+
+/* ══════════ 9. COUNTER SIMULATOR ══════════ */
+let counterVal = 0;
+let counterDir = 'up';
+let autoInterval = null;
+
+function initCounter() {
+  updateCounterDisplay();
+}
+
+function setCounterDir(dir) {
+  counterDir = dir;
+  document.getElementById('cnt-up-btn').className = dir==='up'?'btn btn-sm btn-primary':'btn btn-sm btn-secondary';
+  document.getElementById('cnt-dn-btn').className = dir==='down'?'btn btn-sm btn-primary':'btn btn-sm btn-secondary';
+}
+
+function stepCounter() {
+  const log = document.getElementById('counter-log');
+  const prev = counterVal;
+  counterVal = counterDir==='up' ? (counterVal+1)%16 : (counterVal+15)%16;
+  updateCounterDisplay();
+  const entry = document.createElement('div');
+  entry.className = 'step';
+  entry.style.animationDelay = '0ms';
+  entry.innerHTML = `<span class="step-num">${counterDir==='up'?'↑':'↓'}</span><span class="step-text">${prev} → <strong>${counterVal}</strong> &nbsp; <code>${counterVal.toString(2).padStart(4,'0')}</code></span>`;
+  log.insertBefore(entry, log.firstChild);
+  if (log.children.length > 20) log.removeChild(log.lastChild);
+}
+
+function resetCounter() {
+  counterVal = 0;
+  updateCounterDisplay();
+  document.getElementById('counter-log').innerHTML = '';
+}
+
+function toggleAutoCount() {
+  const btn = document.getElementById('auto-btn');
+  if (autoInterval) {
+    clearInterval(autoInterval);
+    autoInterval = null;
+    btn.textContent = '▶ Auto Count';
+    btn.className = 'btn btn-secondary';
+  } else {
+    autoInterval = setInterval(stepCounter, 600);
+    btn.textContent = '⏸ Stop';
+    btn.className = 'btn btn-primary';
+  }
+}
+
+function updateCounterDisplay() {
+  const bits = counterVal.toString(2).padStart(4,'0').split('');
+  const bitsEl = document.getElementById('counter-bits');
+  bitsEl.innerHTML = bits.map(b => `<div class="counter-bit ${b==='1'?'one':'zero'}">${b}</div>`).join('');
+  document.getElementById('counter-display').textContent = counterVal;
+}
+
+/* ══════════ 10. STUDY CENTER ══════════ */
+function showTopic(id) {
+  document.querySelectorAll('.topic-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.topic-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('topic-'+id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+/* ══════════ INIT ══════════ */
+window.addEventListener('load', () => {
+  initGates();
+  initKmap();
+  initFF();
+  initCounter();
+  setAdderMode('half');
+});
+
+/* ═══════════ UX/UI ENHANCEMENTS SCRIPT (ADDED) ═══════════ */
+document.addEventListener('DOMContentLoaded', () => {
+  // 1. Cursor Glow
+  const glow = document.createElement('div');
+  glow.id = 'cursor-glow';
+  document.body.appendChild(glow);
+
+  let mouseX = window.innerWidth / 2;
+  let mouseY = window.innerHeight / 2;
+  let glowX = mouseX;
+  let glowY = mouseY;
+  
+  function renderGlow() {
+    glowX += (mouseX - glowX) * 0.15;
+    glowY += (mouseY - glowY) * 0.15;
+    glow.style.transform = `translate(calc(${glowX}px - 50%), calc(${glowY}px - 50%))`;
+    requestAnimationFrame(renderGlow);
+  }
+  requestAnimationFrame(renderGlow);
+
+  document.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+  });
+
+  // 2. Animated Particles
+  const pContainer = document.createElement('div');
+  pContainer.className = 'particles-container';
+  // Insert before first child so it sits behind everything
+  document.body.insertBefore(pContainer, document.body.firstChild);
+  
+  for(let i = 0; i < 20; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.animationDuration = (Math.random() * 15 + 10) + 's';
+    p.style.animationDelay = (Math.random() * 10) + 's';
+    const size = Math.random() * 3 + 2;
+    p.style.width = size + 'px';
+    p.style.height = size + 'px';
+    pContainer.appendChild(p);
+  }
+
+  // 3. Ripple Effect
+  document.addEventListener('mousedown', (e) => {
+    const btn = e.target.closest('.btn, .nav-links button, .tool-card, .topic-tab');
+    if (btn) {
+      const rect = btn.getBoundingClientRect();
+      const ripple = document.createElement('span');
+      const diameter = Math.max(btn.clientWidth, btn.clientHeight) * 1.5;
+      const radius = diameter / 2;
+      
+      ripple.style.width = ripple.style.height = `${diameter}px`;
+      ripple.style.left = `${e.clientX - rect.left - radius}px`;
+      ripple.style.top = `${e.clientY - rect.top - radius}px`;
+      ripple.className = 'ripple';
+      
+      if (btn.classList.contains('tool-card')) {
+        ripple.style.background = 'rgba(255,255,255,0.06)';
+      }
+      
+      btn.appendChild(ripple);
+      setTimeout(() => ripple.remove(), 600);
+    }
+  });
+
+  // 4. Hero Parallax
+  document.addEventListener('mousemove', (e) => {
+    const pageHome = document.getElementById('page-home');
+    if (pageHome && pageHome.classList.contains('active')) {
+      const x = (e.clientX / window.innerWidth - 0.5) * 20;
+      const y = (e.clientY / window.innerHeight - 0.5) * 20;
+      
+      const badge = document.querySelector('.hero-badge');
+      const title = document.querySelector('.hero-title');
+      const sub = document.querySelector('.hero-sub');
+      const grid = document.querySelector('.tools-grid');
+      
+      if(badge) badge.style.transform = `translate(${x * 0.3}px, ${y * 0.3}px)`;
+      if(title) title.style.transform = `translate(${x * 0.6}px, ${y * 0.6}px)`;
+      if(sub) sub.style.transform = `translate(${x * 0.4}px, ${y * 0.4}px)`;
+      if(grid) grid.style.transform = `translate(${x * 0.15}px, ${y * 0.15}px)`;
+    }
+  });
+});
+</script>
+</body>
+</html>
